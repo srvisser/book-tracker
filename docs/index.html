@@ -61,6 +61,9 @@ dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100vw - 24px))
 dialog::backdrop{background:#1c0f0dc0}
 dialog form{padding:20px;display:grid;gap:12px}dialog h2{font-size:24px}
 dialog label,footer label{display:grid;gap:4px;font-weight:600;font-size:15px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two2{grid-template-columns:1fr 1fr;margin-bottom:12px}.two2 button{border-radius:0;background:none;padding:0 6px}.two2 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 8px;padding:3px 18px;scrollbar-width:none}.chips button{flex:none}.chips button[aria-pressed=true]{background:var(--red);color:#fff}
+#live{margin-top:18px}.why{color:var(--ink)!important}
 #det{width:min(640px,100vw);max-width:none;max-height:none;height:100dvh;margin:0 auto;border-radius:0}
 #dt{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 #dt .top{background:var(--red);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 18px 24px}
@@ -80,7 +83,7 @@ dialog label,footer label{display:grid;gap:4px;font-weight:600;font-size:15px}.t
 <header><div class="w"><h1>My books</h1><div id="now"></div></div></header>
 <nav aria-label="Lists"><div class="w" id="tabs"></div></nav>
 <main class="w">
-<section id="lib"><div class="bar"><input id="filter" type="search" placeholder="Filter" aria-label="Filter this list" autocomplete="off"><select id="sort" aria-label="Sort"></select></div><p class="note" id="libnote"></p><ul id="list"></ul></section>
+<section id="lib"><div class="seg two2" id="src" hidden><button data-a="src" data-s="lists">From tier lists</button><button data-a="src" data-s="new">New for you</button></div><div class="chips" id="cats" hidden></div><div class="bar"><input id="filter" type="search" placeholder="Filter" aria-label="Filter this list" autocomplete="off"><select id="sort" aria-label="Sort"></select></div><p class="note" id="libnote"></p><ul id="list"></ul><button id="live" data-a="live" hidden></button></section>
 <section id="find" hidden>
 <form class="f" id="sf"><input id="q" type="search" placeholder="Search for a book" aria-label="Search for a book" autocomplete="off" enterkeyhint="search">
 <div class="seg" role="radiogroup" aria-label="Search by"><label><input type="radio" name="kind" value="all" checked><span>All</span></label><label><input type="radio" name="kind" value="title"><span>Title</span></label><label><input type="radio" name="kind" value="author"><span>Author</span></label><label><input type="radio" name="kind" value="series"><span>Series</span></label></div>
@@ -98,4 +101,4 @@ dialog label,footer label{display:grid;gap:4px;font-weight:600;font-size:15px}.t
 <label>Finished on<input id="d-done" type="date"></label><label>Notes<textarea id="d-notes" rows="3" maxlength="4000"></textarea></label>
 <div class="acts"><button class="go" value="save">Save</button><button type="button" data-a="close">Cancel</button><button type="button" data-a="del" id="d-del">Remove</button></div></form></dialog>
 <div id="toast" role="status" hidden><span></span><button data-a="undo">Undo</button></div>
-<script src="app.js?v=2"></script></body></html>
+<script src="app.js?v=3"></script></body></html>

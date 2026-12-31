@@ -1,6 +1,6 @@
 # Book tracker
 
-A phone-friendly app for tracking books: reading now, want to read, finished, and ideas from tier lists. Search by title, author or series uses [Open Library](https://openlibrary.org/developers/api). Every book has an Amazon search link for the store chosen at the bottom of the page.
+A phone-friendly app for tracking books: reading now, want to read, finished, and ideas from tier lists. Search by title, author or series uses [Open Library](https://openlibrary.org/developers/api). The details page of a book shows ratings, live e-book availability at the Berlin public library (OverDrive), a live Apple Books price when Apple answers, and search links to bookshops with a field to note each price. Ideas also suggests books that are in none of the lists, by category.
 
 On an iPhone, open the site in Safari, tap Share and choose Add to Home Screen. Lists are stored on the device, and the Home Screen app keeps its own storage, separate from Safari. "Save a copy" and "Load a copy" move lists between them.
 
@@ -8,6 +8,9 @@ On an iPhone, open the site in Safari, tap Share and choose Add to Home Screen. 
 
 - `docs/` is the whole website, with no build step. GitHub Pages can serve it as it is.
 - `docs/starter-books.json` holds the books read from the tier list photos. `tools/starter_books.py` writes it. Each book is offered once, so removed ideas stay removed.
+- `docs/suggestions.json` holds the hand-picked suggestions. Edit `tools/suggestions.txt`, then run `python3 tools/suggestions.py`.
+- `tools/covers.py` looks up covers and work ids on Open Library.
+- After changing `docs/app.js`, raise its `?v=` number in `index.html` and `sw.js`, and the cache name in `sw.js`.
 - `tools/icon.py` draws the icons (needs Pillow).
 
 ## Keeping saved lists

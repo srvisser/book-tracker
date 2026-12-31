@@ -17,7 +17,7 @@ const SHOPS=[                             // ids are saved with the prices: neve
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 
 /* ---- saved state ---- */
-let S={v:1,store:'amazon.de',seeds:[],books:{}},undo=null,canSave=true;
+let S={v:1,store:'amazon.de',seeds:[],hidden:[],books:{}},undo=null,canSave=true;
 const str=(v,n=200)=>typeof v==='string'||typeof v==='number'?String(v).trim().slice(0,n):'';
 function cleanBook(b){
   if(!b||typeof b!=='object'||!str(b.title))return null;
@@ -37,7 +37,7 @@ function clean(d){
   if(!d||typeof d!=='object'||!d.books||typeof d.books!=='object')return null;
   const books={};
   for(const[k,b]of Object.entries(d.books)){const c=cleanBook(b);if(c&&k!=='__proto__')books[k]=c}
-  return{v:1,store:STORES.includes(d.store)?d.store:'amazon.de',seeds:Array.isArray(d.seeds)?d.seeds.map(String):[],books};
+  return{v:1,store:STORES.includes(d.store)?d.store:'amazon.de',seeds:Array.isArray(d.seeds)?d.seeds.map(String):[],hidden:Array.isArray(d.hidden)?d.hidden.map(String).slice(0,2000):[],books};
 }
 let damaged=false;
 function load(){
@@ -104,12 +104,65 @@ let tab='want',sorts={want:'recent',done:'recent',idea:'best'},results=[],found=
 const TABS=['want','done','idea','find'],HASH={want:'want',done:'finished',idea:'ideas',find:'find'};
 const ids=s=>Object.keys(S.books).filter(k=>S.books[k].status===s);
 
+
+/* ---- suggestions: books in none of the lists ---- */
+const SUBJECT={LitRPG:['litrpg',1],Fantasy:['fantasy fiction',40],'Science fiction':['science fiction',60],Horror:['horror',30],Thriller:['thrillers',30],Cosy:['cozy fantasy',3],Classics:['classic literature',30]};
+let SUG=[],src='lists',cat='All',live={};   // live: category -> {books, page, note, more}
+const tag=b=>norm(b.title)+'|'+last(b.author);
+const fresh=b=>!owned(b)&&!S.hidden.includes(tag(b));
+function taste(){                         // what you like, by series, author and title
+  const t=new Map();
+  for(const b of Object.values(S.books)){
+    const w=b.status==='reading'?4:b.status==='want'?2:b.status==='done'?[2,-4,-2,1,4,6][b.rating]:0;
+    if(w)for(const k of new Set([b.series,b.author,b.title].filter(Boolean).map(norm))){const o=t.get(k);if(!o||Math.abs(w)>Math.abs(o.w))t.set(k,{w,b})}
+  }
+  return t;
+}
+function suggestions(){
+  const t=taste(),seen=new Set(),q=$('filter').value;
+  const out=SUG.filter(b=>(cat==='All'||b.cats.includes(cat))&&fresh(b)&&matches(b,q)).map(b=>{
+    const hits=[...b.like,b.author,b.series].map(k=>t.get(norm(k))).filter(Boolean),best=hits.filter(h=>h.w>0).sort((x,y)=>y.w-x.w)[0];
+    return{b,n:hits.reduce((n,h)=>n+h.w,0),why:b.why+'.',because:best?`Because ${{reading:'you’re reading',want:'you want to read',done:'you finished'}[best.b.status]} ${best.b.title}`:''};
+  }).sort((x,y)=>y.n-x.n||fair(y.b)-fair(x.b)||cmp(x.b.title,y.b.title));
+  out.forEach(x=>seen.add(tag(x.b)));
+  for(const b of live[cat]?.books||[])if(!seen.has(tag(b))&&fresh(b)&&matches(b,q)){seen.add(tag(b));out.push({b,n:0,why:'Well rated by Open Library readers.',because:''})}
+  return out;
+}
+let shown=[];
+function drawNew(){
+  shown=suggestions();
+  $('cats').innerHTML=['All','LitRPG','Fantasy','Science fiction','Horror','Funny','Thriller','Cosy','Classics'].map(c=>`<button data-a="cat" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+  const L=live[cat];
+  $('libnote').textContent=L?.note||'Books in none of your lists. The order follows what you read, save and rate.';
+  $('list').innerHTML=shown.map((x,i)=>{const b=x.b;return`<li class="r" data-s="${i}">${cover(b)}<div><button class="t" data-a="peeks">${esc(b.title)}</button><br>${by(b)}<p class="why">${esc(x.why)}</p>${x.because?`<p class="tier">${esc(x.because)}</p>`:''}${rates(b)}<div class="acts">${btn('want','Want to read','go')}${btn('done','Finished it')}<button data-a="hide">Not for me</button></div></div></li>`}).join('')||`<li class="empty">Nothing left here. Try another category${SUBJECT[cat]?' or find more below':''}.</li>`;
+  $('live').hidden=!SUBJECT[cat]||L?.more===false;$('live').disabled=!!L?.busy;$('live').textContent=L?.busy?'Searching…':`Find more ${cat==='LitRPG'?cat:cat.toLowerCase()} books`;
+}
+async function findLive(){
+  const c=cat,L=live[c]??={books:[],page:0,note:'',more:true};if(L.busy)return;
+  L.busy=true;L.note='';drawNew();const[s,min]=SUBJECT[c];
+  try{
+    const have=new Set([...SUG,...L.books].map(tag));let got=0;
+    for(let n=0;n<3&&got<8&&L.more;n++){      // skip pages where you already have nearly everything
+      const d=await getJSON('https://openlibrary.org/search.json?'+new URLSearchParams({q:`subject:"${s}" ratings_count:[${min} TO *] language:eng`,sort:'rating',limit:30,page:L.page+1,fields:FIELDS}));
+      L.page++;L.more=L.page*30<(+d.numFound||0);
+      for(const b of(d.docs||[]).map(fromOL))if(b&&/\p{Script=Latin}|\d/u.test(b.title)&&fresh(b)&&!have.has(tag(b))){have.add(tag(b));L.books.push(b);got++}
+    }
+    if(!got)L.note='No more well rated books found in this category.';
+    keepRates();
+  }catch{L.note='The search service didn’t answer. Try again in a moment.'}
+  L.busy=false;if(tab==='idea'&&src==='new')draw();
+}
+
 function draw(){
   const now=ids('reading').sort((a,b)=>S.books[b].at-S.books[a].at);
   $('now').innerHTML=now.map(id=>{const b=S.books[id];return`<div class="cur" data-id="${esc(id)}">${cover(b,'L')}<div><p>Reading now</p><h2><button class="t" style="font:inherit" data-a="open">${esc(b.title)}</button></h2>${by(b)}<div class="acts">${btn('done','Finished','sun')}<button class="buy" data-a="open">Details</button></div></div></div>`}).join('')||'<p>No book on the go. Press Start reading on one from your list.</p>';
   $('tabs').innerHTML=TABS.map(t=>`<button data-a="tab" data-t="${t}" ${t===tab?'aria-current="page"':''}>${{want:'To read',done:'Finished',idea:'Ideas',find:'Search'}[t]}${t==='find'?'':` <small>${ids(t).length}</small>`}</button>`).join('');
   $('lib').hidden=tab==='find';$('find').hidden=tab!=='find';
   if(tab==='find')return drawFind();
+  const isNew=tab==='idea'&&src==='new';
+  $('src').hidden=tab!=='idea';$('cats').hidden=!isNew;$('live').hidden=true;$('sort').hidden=isNew;
+  for(const e of $('src').children)e.setAttribute('aria-pressed',e.dataset.s===src);
+  if(isNew){document.querySelector('.bar').hidden=false;return drawNew()}
   const q=$('filter').value,all=ids(tab),s=sorts[tab];
   $('sort').innerHTML=Object.keys(SORTS).filter(k=>k!=='best'||tab!=='done').map(k=>`<option value="${k}" ${k===s?'selected':''}>${SORTS[k][0]}</option>`).join('');
   const hit=all.filter(k=>matches(S.books[k],q)).sort((a,b)=>SORTS[s][1](S.books[a],S.books[b]));
@@ -130,6 +183,7 @@ function drawFind(){
 }
 
 /* ---- searching Open Library ---- */
+const FIELDS='key,title,author_name,first_publish_year,cover_i,series_name,series_position,ratings_average,ratings_count';
 let ctl=null;
 const quote=q=>'"'+q.replace(/["\\]/g,' ').trim()+'"';
 async function search(page=1){
@@ -138,7 +192,7 @@ async function search(page=1){
   ctl?.abort();const me=ctl=new AbortController();
   if(page===1)results=[];
   found={note:'Searching…',more:false,page};drawFind();
-  const p=new URLSearchParams({fields:'key,title,author_name,first_publish_year,cover_i,series_name,series_position,ratings_average,ratings_count',limit:20,page});
+  const p=new URLSearchParams({fields:FIELDS,limit:20,page});
   if(kind==='all')p.set('q',q);else if(kind==='series')p.set('q','series:'+quote(q.replace(/^the /i,'').replace(/ (saga|series|trilogy|quartet)$/i,'')));else p.set(kind,q);
   const slow=setTimeout(()=>me.abort(),20000);
   try{
@@ -172,10 +226,10 @@ async function getJSON(u,ms=20000){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
   try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}
 }
-let rating=false;
+let rating=false,again=false;
 async function freshRates(){
-  if(rating)return;
-  const old=Object.values(S.books).map(b=>b.ol).filter(k=>k&&!(Object.hasOwn(R,k)&&Date.now()-R[k].t<WEEK));
+  if(rating){again=true;return}
+  const old=[...Object.values(S.books),...SUG].map(b=>b.ol).filter(k=>k&&!(Object.hasOwn(R,k)&&Date.now()-R[k].t<WEEK));
   if(!old.length)return;
   rating=true;
   try{
@@ -187,7 +241,7 @@ async function freshRates(){
       keepRates();if(tab!=='find')draw();
     }
   }catch{}                                                  // the tier lists still show; it tries again next time
-  rating=false;
+  rating=false;if(again){again=false;freshRates()}
 }
 
 /* ---- details page ---- */
@@ -299,9 +353,16 @@ document.addEventListener('click',e=>{
   if(a==='shut')$('det').close();
   else if(a==='edit')openBook(view.id);
   else if(a==='peek'){const o=owned(results[i]);show(o?{id:o}:{b:results[i]})}
+  else if(a==='peeks')show({b:shown[+el.closest('[data-s]').dataset.s].b});
+  else if(a==='src'){src=el.dataset.s;$('filter').value='';draw()}
+  else if(a==='cat'){cat=el.dataset.c;const x=$('cats').scrollLeft;draw();$('cats').scrollLeft=x}
+  else if(a==='live')findLive();
+  else if(a==='hide'){const k=tag(shown[+el.closest('[data-s]').dataset.s].b);S.hidden.push(k);save();draw();toast('It won’t be suggested again',()=>{S.hidden=S.hidden.filter(x=>x!==k);save();draw()})}
   else if(a==='voebb')navigator.clipboard?.writeText(viewed().title).catch(()=>{});
   else if(a==='tab')go(el.dataset.t);
-  else if(a==='move'){if(el.closest('#det')){const b=viewed();move(view.id||idFor(b),b,el.dataset.to)}else if(i!==undefined&&!id){const b=results[i];move(idFor(b),b,el.dataset.to)}else move(id,S.books[id],el.dataset.to)}
+  else if(a==='move'){if(el.closest('#det')){const b=viewed();move(view.id||idFor(b),view.id?b:cleanBook(b),el.dataset.to)}
+    else if(el.closest('[data-s]')){const b=cleanBook(shown[+el.closest('[data-s]').dataset.s].b);move(idFor(b),b,el.dataset.to)}
+    else if(i!==undefined&&!id){const b=results[i];move(idFor(b),b,el.dataset.to)}else move(id,S.books[id],el.dataset.to)}
   else if(a==='open')show({id});
   else if(a==='new')openBook(null);
   else if(a==='close')$('dlg').close();
@@ -352,5 +413,9 @@ fetch('starter-books.json').then(r=>r.ok?r.json():Promise.reject()).then(seed=>{
   for(const[k,b]of Object.entries(seed)){if(seen.has(k))continue;const c=cleanBook(b);if(c&&!Object.hasOwn(S.books,k)&&!owned(c)){S.books[k]=c;n++}S.seeds.push(k)}
   if(n){save();route()}
 }).catch(()=>{}).finally(freshRates);
+fetch('suggestions.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  SUG=d.map(x=>{const b=cleanBook({...x,status:'want'});return b&&{...b,cats:x.cats.map(String),like:x.like.map(String),why:str(x.why)}}).filter(Boolean);
+  if(tab==='idea')draw();freshRates();
+}).catch(()=>{});
 navigator.storage?.persist?.();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
