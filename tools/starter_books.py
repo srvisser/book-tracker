@@ -246,6 +246,9 @@ Harry Potter and the Deathly Hallows|J. K. Rowling|Harry Potter|7
 The Hobbit|J. R. R. Tolkien|Middle-earth
 Harry Potter and the Order of the Phoenix|J. K. Rowling|Harry Potter|5''')
 L['dungeon-crawler-carl-dinniman']['status']='reading'
+covers=json.load(open('tools/covers.json'))
+for k,b in L.items():
+    if k in covers: b['cover']=covers[k]
 json.dump(L,open('docs/starter-books.json','w'),ensure_ascii=False,indent=1)
 print(len(L),sum(len(b['lists']) for b in L.values()),[b['title'] for b in L.values() if b.get('unsure')], [k for k in L if not re.fullmatch('[a-z0-9-]+',k)])
 from collections import Counter

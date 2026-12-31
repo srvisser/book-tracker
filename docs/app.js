@@ -115,7 +115,7 @@ async function search(page=1){
   if(page===1)results=[];
   found={note:'Searching…',more:false,page};drawFind();
   const p=new URLSearchParams({fields:'key,title,author_name,first_publish_year,cover_i,series_name,series_position',limit:20,page});
-  if(kind==='all')p.set('q',q);else if(kind==='series')p.set('q','series_name:'+quote(q));else p.set(kind,q);
+  if(kind==='all')p.set('q',q);else if(kind==='series')p.set('q','series:'+quote(q.replace(/^the /i,'').replace(/ (saga|series|trilogy|quartet)$/i,'')));else p.set(kind,q);
   const slow=setTimeout(()=>me.abort(),20000);
   try{
     const r=await fetch('https://openlibrary.org/search.json?'+p,{signal:me.signal});
