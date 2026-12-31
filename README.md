@@ -1,6 +1,6 @@
 # Book tracker
 
-A phone-friendly app for tracking books: reading now, want to read, finished, and ideas from tier lists. Search by title, author or series uses [Open Library](https://openlibrary.org/developers/api). The details page of a book shows ratings, live e-book availability at the Berlin public library (OverDrive), a live Apple Books price when Apple answers, and search links to bookshops with a field to note each price. Ideas also suggests books that are in none of the lists, by category.
+A phone-friendly app for tracking books: reading now, want to read, finished, and ideas from tier lists. Search by title, author or series uses [Open Library](https://openlibrary.org/developers/api). The details page of a book shows ratings, live audiobook and e-book availability at the Berlin public library (OverDrive, both hidden until switched on), publisher prices of German printed editions ([German National Library SRU](https://www.dnb.de/EN/sru)), links to compare shops for an exact English edition, a live Apple Books price when Apple answers, and search links to bookshops with a field to note each price. Ideas also suggests books that are in none of the lists, by category.
 
 On an iPhone, open the site in Safari, tap Share and choose Add to Home Screen. Lists are stored on the device, and the Home Screen app keeps its own storage, separate from Safari. "Save a copy" and "Load a copy" move lists between them.
 

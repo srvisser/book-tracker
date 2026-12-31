@@ -68,7 +68,7 @@ dialog label{display:grid;gap:4px;font-weight:600;font-size:15px}.two{display:gr
 #dt .top .l{color:var(--hdt)}#dt .top p{margin:2px 0}#dt .top .bk{display:flex;justify-content:space-between;margin-bottom:14px}
 #dt .top .bk button{background:var(--hdb);color:var(--hdt)}
 #dt .hd{display:flex;gap:18px;align-items:flex-end}#dt .cv{width:112px;height:168px;font-size:17px;box-shadow:var(--sh)}
-#dt h2{font-size:26px;overflow-wrap:anywhere}#dt h3{font-size:20px;margin:26px 0 6px}
+#dt h2{font-size:26px;overflow-wrap:anywhere}#dt h3{font-size:20px;margin:26px 0 6px}#dt h4{font-size:16px;margin:18px 0 0}#dt .tog[aria-pressed=true]{background:var(--ink);color:var(--bg)}#dt .tog[aria-pressed=true]::before{content:'✓ '}
 #dt .in{padding:0 18px}#dt .in>.acts{margin-top:18px}
 .o{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .o a{color:var(--link);font-weight:600;min-height:32px;display:inline-flex;align-items:center}.o p{margin:0;color:var(--dim);font-size:14px}
@@ -125,6 +125,7 @@ dialog label{display:grid;gap:4px;font-weight:600;font-size:15px}.two{display:gr
 <dialog id="set" aria-labelledby="sh"><form method="dialog"><h2 id="sh">Settings</h2>
 <b>Design</b><div class="looks" id="looks"></div>
 <label class="sw">Show e-books<input type="checkbox" id="ebooks"></label>
+<label class="sw">Show audiobooks<input type="checkbox" id="audio"></label>
 <label>Your Amazon store<select id="store"></select></label>
 <div><b>Backup</b><p class="note" style="margin:2px 0 8px">Your lists are saved on this device only. Save a copy now and then, or to move to another device.</p><div class="acts"><button type="button" data-a="export">Save a copy</button><button type="button" data-a="import">Load a copy</button><input id="file" type="file" accept=".json,application/json" hidden></div></div>
 <button class="go">Done</button></form></dialog>
@@ -136,4 +137,4 @@ dialog label{display:grid;gap:4px;font-weight:600;font-size:15px}.two{display:gr
 <label>Finished on<input id="d-done" type="date"></label><label>Notes<textarea id="d-notes" rows="3" maxlength="4000"></textarea></label>
 <div class="acts"><button class="go" value="save">Save</button><button type="button" data-a="close">Cancel</button><button type="button" data-a="del" id="d-del">Remove</button></div></form></dialog>
 <div id="toast" role="status" hidden><span></span><button data-a="undo">Undo</button></div>
-<script src="app.js?v=4"></script></body></html>
+<script src="app.js?v=5"></script></body></html>
