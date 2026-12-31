@@ -166,7 +166,7 @@ async function findLive(){
 
 function draw(){
   const now=ids('reading').sort((a,b)=>S.books[b].at-S.books[a].at);
-  $('now').innerHTML=now.map(id=>{const b=S.books[id];return`<div class="cur" data-id="${esc(id)}">${cover(b,'L')}<div><p>Reading now</p><h2><button class="t" style="font:inherit" data-a="open">${esc(b.title)}</button></h2>${by(b)}<div class="acts">${btn('done','Finished','sun')}<button class="buy" data-a="open">Details</button></div></div></div>`}).join('')||'<p>No book on the go. Press Start reading on one from your list.</p>';
+  $('now').innerHTML=now.map(id=>{const b=S.books[id];return`<div class="cur" data-id="${esc(id)}">${cover(b)}<div><p>Reading now</p><h2><button class="t" style="font:inherit" data-a="open">${esc(b.title)}</button></h2><div class="by">${esc(b.author)}</div></div>${btn('done','Finished','sun')}</div>`}).join('')||'<p>No book on the go. Press Start reading on one from your list.</p>';
   $('tabs').innerHTML=TABS.map(t=>`<button data-a="tab" data-t="${t}" ${t===tab?'aria-current="page"':''}>${{want:'To read',done:'Finished',idea:'Ideas',find:'Search'}[t]}${t==='find'?'':` <small>${ids(t).length}</small>`}</button>`).join('');
   $('lib').hidden=tab==='find';$('find').hidden=tab!=='find';
   if(tab==='find')return drawFind();
