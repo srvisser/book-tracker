@@ -84,7 +84,7 @@ add(SC,('B-',3.6),'''Brilliance|Marcus Sakey|Brilliance Saga|1
 The Fold|Peter Clines|Threshold|2
 Under the Dome|Stephen King
 Armada|Ernest Cline''')
-add(SC,('Not for them',2.5),'''Permutation City|Greg Egan
+add(SC,('Not for them',0),'''Permutation City|Greg Egan
 Neuromancer|William Gibson|Sprawl|1
 Blindsight|Peter Watts|Firefall|1''')
 D='Dungeon Crawler Carl'; M='Matt Dinniman'
@@ -241,14 +241,20 @@ Mostly Harmless|{HG}|5
 Dust|Hugh Howey|Silo|3''')
 add(TB,('Not for them',1),f'''Home: Habitat, Range, Niche, Territory|{MW}
 Piranesi|Susanna Clarke''')
-add(TB,('Reread',4.5),'''Harry Potter and the Half-Blood Prince|J. K. Rowling|Harry Potter|6
+add(TB,('Reread',0),'''Harry Potter and the Half-Blood Prince|J. K. Rowling|Harry Potter|6
 Harry Potter and the Deathly Hallows|J. K. Rowling|Harry Potter|7
 The Hobbit|J. R. R. Tolkien|Middle-earth
 Harry Potter and the Order of the Phoenix|J. K. Rowling|Harry Potter|5''')
 L['dungeon-crawler-carl-dinniman']['status']='reading'
-covers=json.load(open('tools/covers.json'))
+# mike's list prints a score on each cover; a tier score of 0 means the tier says nothing about quality
+MIKE={'Light Bringer':4.7,'Morning Star':4.7,'Recursion':4.6,'Iron Gold':4.6,'Dune':4.5,'Red Rising':4.5,'Dune Messiah':4.5,'Ready Player Two':4.4,'Shift':4.3,'Children of Dune':4.2,'Wool':4.2,'Dust':4.1,'Dungeon Crawler Carl':3.9,'Upgrade':3.8,'The Iliad':3.7,'God Emperor of Dune':3.5,'The Odyssey':3.5,'Extremely Loud and Incredibly Close':3.5,'Player Piano':3.5,'The Road':3.3,'Artemis':3.2}
+for b in L.values():
+    for l in b['lists']:
+        if l['list']=='mike' and b['title'] in MIKE: l['score']=MIKE[b['title']]
+covers=json.load(open('tools/covers.json'));works=json.load(open('tools/works.json'))
 for k,b in L.items():
     if k in covers: b['cover']=covers[k]
+    if k in works: b['ol']=works[k]
 json.dump(L,open('docs/starter-books.json','w'),ensure_ascii=False,indent=1)
 print(len(L),sum(len(b['lists']) for b in L.values()),[b['title'] for b in L.values() if b.get('unsure')], [k for k in L if not re.fullmatch('[a-z0-9-]+',k)])
 from collections import Counter

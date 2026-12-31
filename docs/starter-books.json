@@ -12,7 +12,8 @@
     "score": 5
    }
   ],
-  "cover": 380332
+  "cover": 380332,
+  "ol": "OL1963268W"
  },
  "the-sparrow-russell": {
   "title": "The Sparrow",
@@ -32,7 +33,8 @@
     "score": 5
    }
   ],
-  "cover": 809738
+  "cover": 809738,
+  "ol": "OL2732491W"
  },
  "contact-sagan": {
   "title": "Contact",
@@ -47,7 +49,8 @@
     "score": 4.85
    }
   ],
-  "cover": 4143957
+  "cover": 4143957,
+  "ol": "OL2950903W"
  },
  "the-library-at-mount-char-hawkins": {
   "title": "The Library at Mount Char",
@@ -62,7 +65,8 @@
     "score": 4.85
    }
   ],
-  "cover": 10065384
+  "cover": 10065384,
+  "ol": "OL17836918W"
  },
  "the-city-the-city-mi-ville": {
   "title": "The City & the City",
@@ -77,7 +81,8 @@
     "score": 4.85
    }
   ],
-  "cover": 8455453
+  "cover": 8455453,
+  "ol": "OL19341943W"
  },
  "embassytown-mi-ville": {
   "title": "Embassytown",
@@ -92,7 +97,8 @@
     "score": 4.85
    }
   ],
-  "cover": 7276258
+  "cover": 7276258,
+  "ol": "OL16001889W"
  },
  "eon-bear": {
   "title": "Eon",
@@ -107,7 +113,8 @@
     "score": 4.85
    }
   ],
-  "cover": 603326
+  "cover": 603326,
+  "ol": "OL16518W"
  },
  "we-are-legion-we-are-bob-taylor": {
   "title": "We Are Legion (We Are Bob)",
@@ -127,7 +134,8 @@
     "score": 4
    }
   ],
-  "cover": 8421582
+  "cover": 8421582,
+  "ol": "OL19123425W"
  },
  "the-three-body-problem-cixin": {
   "title": "The Three-Body Problem",
@@ -142,7 +150,8 @@
     "score": 4.8
    }
   ],
-  "cover": 15282926
+  "cover": 15282926,
+  "ol": "OL46515196W"
  },
  "leviathan-wakes-corey": {
   "title": "Leviathan Wakes",
@@ -157,7 +166,8 @@
     "score": 4.8
    }
   ],
-  "cover": 7314237
+  "cover": 7314237,
+  "ol": "OL16114008W"
  },
  "children-of-time-tchaikovsky": {
   "title": "Children of Time",
@@ -172,7 +182,8 @@
     "score": 4.8
    }
   ],
-  "cover": 8264706
+  "cover": 8264706,
+  "ol": "OL17373843W"
  },
  "piranesi-clarke": {
   "title": "Piranesi",
@@ -192,7 +203,8 @@
     "score": 1
    }
   ],
-  "cover": 10226290
+  "cover": 10226290,
+  "ol": "OL20893680W"
  },
  "red-rising-brown": {
   "title": "Red Rising",
@@ -214,7 +226,7 @@
    {
     "list": "mike",
     "tier": "A",
-    "score": 4.4
+    "score": 4.5
    },
    {
     "list": "Top Bins",
@@ -222,7 +234,8 @@
     "score": 4.6
    }
   ],
-  "cover": 7316188
+  "cover": 7316188,
+  "ol": "OL17076473W"
  },
  "foundation-asimov": {
   "title": "Foundation",
@@ -242,7 +255,8 @@
     "score": 4
    }
   ],
-  "cover": 14612610
+  "cover": 14612610,
+  "ol": "OL46125W"
  },
  "dune-herbert": {
   "title": "Dune",
@@ -264,10 +278,11 @@
    {
     "list": "mike",
     "tier": "A",
-    "score": 4.4
+    "score": 4.5
    }
   ],
-  "cover": 11481354
+  "cover": 11481354,
+  "ol": "OL893414W"
  },
  "stranger-in-a-strange-land-heinlein": {
   "title": "Stranger in a Strange Land",
@@ -282,7 +297,8 @@
     "score": 4.7
    }
   ],
-  "cover": 14630668
+  "cover": 14630668,
+  "ol": "OL59688W"
  },
  "house-of-suns-reynolds": {
   "title": "House of Suns",
@@ -297,7 +313,8 @@
     "score": 4.7
    }
   ],
-  "cover": 5732007
+  "cover": 5732007,
+  "ol": "OL5724833W"
  },
  "sea-of-rust-cargill": {
   "title": "Sea of Rust",
@@ -312,7 +329,8 @@
     "score": 4.7
    }
   ],
-  "cover": 10871926
+  "cover": 10871926,
+  "ol": "OL21622637W"
  },
  "the-vanished-birds-jimenez": {
   "title": "The Vanished Birds",
@@ -327,7 +345,8 @@
     "score": 4.7
    }
   ],
-  "cover": 9258776
+  "cover": 9258776,
+  "ol": "OL20641013W"
  },
  "darwin-s-radio-bear": {
   "title": "Darwin's Radio",
@@ -342,7 +361,8 @@
     "score": 4.7
    }
   ],
-  "cover": 210914
+  "cover": 210914,
+  "ol": "OL16508W"
  },
  "project-hail-mary-weir": {
   "title": "Project Hail Mary",
@@ -362,7 +382,8 @@
     "score": 5
    }
   ],
-  "cover": 11200092
+  "cover": 11200092,
+  "ol": "OL21745884W"
  },
  "snow-crash-stephenson": {
   "title": "Snow Crash",
@@ -377,7 +398,8 @@
     "score": 4.7
    }
   ],
-  "cover": 392508
+  "cover": 392508,
+  "ol": "OL38501W"
  },
  "all-systems-red-wells": {
   "title": "All Systems Red",
@@ -402,7 +424,8 @@
     "score": 3.4
    }
   ],
-  "cover": 9157148
+  "cover": 9157148,
+  "ol": "OL17914663W"
  },
  "1984-orwell": {
   "title": "1984",
@@ -422,7 +445,8 @@
     "score": 4
    }
   ],
-  "cover": 9267242
+  "cover": 9267242,
+  "ol": "OL1168083W"
  },
  "carrion-comfort-simmons": {
   "title": "Carrion Comfort",
@@ -437,7 +461,8 @@
     "score": 4.7
    }
   ],
-  "cover": 968761
+  "cover": 968761,
+  "ol": "OL1963277W"
  },
  "childhood-s-end-clarke": {
   "title": "Childhood's End",
@@ -452,7 +477,8 @@
     "score": 4.5
    }
   ],
-  "cover": 210200
+  "cover": 210200,
+  "ol": "OL17415W"
  },
  "revelation-space-reynolds": {
   "title": "Revelation Space",
@@ -467,7 +493,8 @@
     "score": 4.5
    }
   ],
-  "cover": 15270056
+  "cover": 15270056,
+  "ol": "OL28018885W"
  },
  "rendezvous-with-rama-clarke": {
   "title": "Rendezvous with Rama",
@@ -482,7 +509,8 @@
     "score": 4.5
    }
   ],
-  "cover": 13472608
+  "cover": 13472608,
+  "ol": "OL17417W"
  },
  "red-mars-robinson": {
   "title": "Red Mars",
@@ -497,7 +525,8 @@
     "score": 4.5
    }
   ],
-  "cover": 382552
+  "cover": 382552,
+  "ol": "OL81665W"
  },
  "spin-wilson": {
   "title": "Spin",
@@ -512,7 +541,8 @@
     "score": 4.5
    }
   ],
-  "cover": 6632328
+  "cover": 6632328,
+  "ol": "OL14951012W"
  },
  "the-left-hand-of-darkness-guin": {
   "title": "The Left Hand of Darkness",
@@ -527,7 +557,8 @@
     "score": 4.5
    }
   ],
-  "cover": 10618463
+  "cover": 10618463,
+  "ol": "OL59800W"
  },
  "a-fire-upon-the-deep-vinge": {
   "title": "A Fire Upon the Deep",
@@ -542,7 +573,8 @@
     "score": 4.5
    }
   ],
-  "cover": 9261466
+  "cover": 9261466,
+  "ol": "OL1975714W"
  },
  "the-forge-of-god-bear": {
   "title": "The Forge of God",
@@ -557,7 +589,8 @@
     "score": 4.5
    }
   ],
-  "cover": 603432
+  "cover": 603432,
+  "ol": "OL16514W"
  },
  "a-canticle-for-leibowitz-jr": {
   "title": "A Canticle for Leibowitz",
@@ -572,7 +605,8 @@
     "score": 4.5
    }
   ],
-  "cover": 10221348
+  "cover": 10221348,
+  "ol": "OL2626638W"
  },
  "consider-phlebas-banks": {
   "title": "Consider Phlebas",
@@ -587,7 +621,8 @@
     "score": 4.5
    }
   ],
-  "cover": 1009644
+  "cover": 1009644,
+  "ol": "OL8368432W"
  },
  "the-windup-girl-bacigalupi": {
   "title": "The Windup Girl",
@@ -602,7 +637,8 @@
     "score": 4.5
    }
   ],
-  "cover": 6463375
+  "cover": 6463375,
+  "ol": "OL15000756W"
  },
  "the-forever-war-haldeman": {
   "title": "The Forever War",
@@ -617,7 +653,8 @@
     "score": 4.25
    }
   ],
-  "cover": 10693768
+  "cover": 10693768,
+  "ol": "OL271163W"
  },
  "the-gone-world-sweterlitsch": {
   "title": "The Gone World",
@@ -632,7 +669,8 @@
     "score": 4.25
    }
   ],
-  "cover": 8808811
+  "cover": 8808811,
+  "ol": "OL19732028W"
  },
  "sundiver-brin": {
   "title": "Sundiver",
@@ -647,7 +685,8 @@
     "score": 4.25
    }
   ],
-  "cover": 1467048
+  "cover": 1467048,
+  "ol": "OL58711W"
  },
  "the-lathe-of-heaven-guin": {
   "title": "The Lathe of Heaven",
@@ -662,7 +701,8 @@
     "score": 4.25
    }
   ],
-  "cover": 26458
+  "cover": 26458,
+  "ol": "OL59858W"
  },
  "station-eleven-mandel": {
   "title": "Station Eleven",
@@ -677,7 +717,8 @@
     "score": 4.25
    }
   ],
-  "cover": 7369961
+  "cover": 7369961,
+  "ol": "OL17202418W"
  },
  "seveneves-stephenson": {
   "title": "Seveneves",
@@ -692,7 +733,8 @@
     "score": 4.25
    }
   ],
-  "cover": 9295719
+  "cover": 9295719,
+  "ol": "OL17829905W"
  },
  "aurora-robinson": {
   "title": "Aurora",
@@ -707,7 +749,8 @@
     "score": 4.25
    }
   ],
-  "cover": 7425787
+  "cover": 7425787,
+  "ol": "OL17346803W"
  },
  "pushing-ice-reynolds": {
   "title": "Pushing Ice",
@@ -722,7 +765,8 @@
     "score": 4.25
    }
   ],
-  "cover": 284350
+  "cover": 284350,
+  "ol": "OL5724844W"
  },
  "the-sirens-of-titan-vonnegut": {
   "title": "The Sirens of Titan",
@@ -737,7 +781,8 @@
     "score": 4.25
    }
   ],
-  "cover": 1364468
+  "cover": 1364468,
+  "ol": "OL98485W"
  },
  "a-memory-called-empire-martine": {
   "title": "A Memory Called Empire",
@@ -752,7 +797,8 @@
     "score": 4.25
    }
   ],
-  "cover": 8802134
+  "cover": 8802134,
+  "ol": "OL20157046W"
  },
  "dawn-butler": {
   "title": "Dawn",
@@ -767,7 +813,8 @@
     "score": 4.25
    }
   ],
-  "cover": 285158
+  "cover": 285158,
+  "ol": "OL35628W"
  },
  "animal-farm-orwell": {
   "title": "Animal Farm",
@@ -782,7 +829,8 @@
     "score": 4.25
    }
   ],
-  "cover": 11261770
+  "cover": 11261770,
+  "ol": "OL1168007W"
  },
  "ender-s-game-card": {
   "title": "Ender's Game",
@@ -797,7 +845,8 @@
     "score": 4.1
    }
   ],
-  "cover": 12996033
+  "cover": 12996033,
+  "ol": "OL49488W"
  },
  "not-alone-falconer": {
   "title": "Not Alone",
@@ -812,7 +861,8 @@
     "score": 4.1
    }
   ],
-  "cover": 10583993
+  "cover": 10583993,
+  "ol": "OL24168436W"
  },
  "the-long-way-to-a-small-angry-planet-chambers": {
   "title": "The Long Way to a Small, Angry Planet",
@@ -827,7 +877,8 @@
     "score": 4.1
    }
   ],
-  "cover": 8902659
+  "cover": 8902659,
+  "ol": "OL17716925W"
  },
  "wool-howey": {
   "title": "Wool",
@@ -844,7 +895,7 @@
    {
     "list": "mike",
     "tier": "A",
-    "score": 4.4
+    "score": 4.2
    },
    {
     "list": "Top Bins",
@@ -852,7 +903,8 @@
     "score": 4
    }
   ],
-  "cover": 14369537
+  "cover": 14369537,
+  "ol": "OL16800608W"
  },
  "the-7-deaths-of-evelyn-hardcastle-turton": {
   "title": "The 7½ Deaths of Evelyn Hardcastle",
@@ -882,7 +934,8 @@
     "score": 4.1
    }
   ],
-  "cover": 5698429
+  "cover": 5698429,
+  "ol": "OL1963271W"
  },
  "the-rise-and-fall-of-d-o-d-o-galland": {
   "title": "The Rise and Fall of D.O.D.O.",
@@ -897,7 +950,8 @@
     "score": 4.1
    }
   ],
-  "cover": 8441707
+  "cover": 8441707,
+  "ol": "OL19330491W"
  },
  "klara-and-the-sun-ishiguro": {
   "title": "Klara and the Sun",
@@ -912,7 +966,8 @@
     "score": 4.1
    }
   ],
-  "cover": 10648686
+  "cover": 10648686,
+  "ol": "OL20883297W"
  },
  "the-martian-weir": {
   "title": "The Martian",
@@ -937,7 +992,8 @@
     "score": 4
    }
   ],
-  "cover": 11447888
+  "cover": 11447888,
+  "ol": "OL17091839W"
  },
  "the-shining-girls-beukes": {
   "title": "The Shining Girls",
@@ -952,7 +1008,8 @@
     "score": 4.1
    }
   ],
-  "cover": 8753476
+  "cover": 8753476,
+  "ol": "OL20084214W"
  },
  "dirk-gently-s-holistic-detective-agency-adams": {
   "title": "Dirk Gently's Holistic Detective Agency",
@@ -967,7 +1024,8 @@
     "score": 4.1
    }
   ],
-  "cover": 11465456
+  "cover": 11465456,
+  "ol": "OL2163628W"
  },
  "blindness-saramago": {
   "title": "Blindness",
@@ -982,7 +1040,8 @@
     "score": 4.1
    }
   ],
-  "cover": 15515924
+  "cover": 15515924,
+  "ol": "OL33699894W"
  },
  "dragon-s-egg-forward": {
   "title": "Dragon's Egg",
@@ -997,7 +1056,8 @@
     "score": 3.9
    }
   ],
-  "cover": 209771
+  "cover": 209771,
+  "ol": "OL84296W"
  },
  "replay-grimwood": {
   "title": "Replay",
@@ -1012,7 +1072,8 @@
     "score": 3.9
    }
   ],
-  "cover": 432217
+  "cover": 432217,
+  "ol": "OL2252098W"
  },
  "firestarter-king": {
   "title": "Firestarter",
@@ -1027,7 +1088,8 @@
     "score": 3.9
    }
   ],
-  "cover": 12015446
+  "cover": 12015446,
+  "ol": "OL81623W"
  },
  "ready-player-one-cline": {
   "title": "Ready Player One",
@@ -1047,7 +1109,8 @@
     "score": 5
    }
   ],
-  "cover": 8737626
+  "cover": 8737626,
+  "ol": "OL15936512W"
  },
  "recursion-crouch": {
   "title": "Recursion",
@@ -1064,7 +1127,7 @@
    {
     "list": "mike",
     "tier": "A",
-    "score": 4.4
+    "score": 4.6
    },
    {
     "list": "Top Bins",
@@ -1072,7 +1135,8 @@
     "score": 5
    }
   ],
-  "cover": 8748478
+  "cover": 8748478,
+  "ol": "OL20073906W"
  },
  "dark-matter-crouch": {
   "title": "Dark Matter",
@@ -1102,7 +1166,8 @@
     "score": 3.4
    }
   ],
-  "cover": 7436634
+  "cover": 7436634,
+  "ol": "OL17358795W"
  },
  "the-punch-escrow-klein": {
   "title": "The Punch Escrow",
@@ -1117,7 +1182,8 @@
     "score": 3.9
    }
   ],
-  "cover": 14510216
+  "cover": 14510216,
+  "ol": "OL19715544W"
  },
  "world-engines-creator-baxter": {
   "title": "World Engines: Creator",
@@ -1146,7 +1212,8 @@
     "score": 3.9
    }
   ],
-  "cover": 380391
+  "cover": 380391,
+  "ol": "OL90571W"
  },
  "infinite-robinson": {
   "title": "Infinite",
@@ -1161,7 +1228,8 @@
     "score": 3.9
    }
   ],
-  "cover": 10462824
+  "cover": 10462824,
+  "ol": "OL22448729W"
  },
  "the-hitchhiker-s-guide-to-the-galaxy-adams": {
   "title": "The Hitchhiker's Guide to the Galaxy",
@@ -1181,7 +1249,8 @@
     "score": 4
    }
   ],
-  "cover": 12986869
+  "cover": 12986869,
+  "ol": "OL2163649W"
  },
  "brilliance-sakey": {
   "title": "Brilliance",
@@ -1196,7 +1265,8 @@
     "score": 3.6
    }
   ],
-  "cover": 10668521
+  "cover": 10668521,
+  "ol": "OL21789914W"
  },
  "the-fold-clines": {
   "title": "The Fold",
@@ -1211,7 +1281,8 @@
     "score": 3.6
    }
   ],
-  "cover": 10209098
+  "cover": 10209098,
+  "ol": "OL20883367W"
  },
  "under-the-dome-king": {
   "title": "Under the Dome",
@@ -1226,7 +1297,8 @@
     "score": 3.6
    }
   ],
-  "cover": 14651549
+  "cover": 14651549,
+  "ol": "OL14917748W"
  },
  "armada-cline": {
   "title": "Armada",
@@ -1241,7 +1313,8 @@
     "score": 3.6
    }
   ],
-  "cover": 7421644
+  "cover": 7421644,
+  "ol": "OL17343072W"
  },
  "permutation-city-egan": {
   "title": "Permutation City",
@@ -1253,10 +1326,11 @@
    {
     "list": "r/scifi",
     "tier": "Not for them",
-    "score": 2.5
+    "score": 0
    }
   ],
-  "cover": 1000639
+  "cover": 1000639,
+  "ol": "OL115336W"
  },
  "neuromancer-gibson": {
   "title": "Neuromancer",
@@ -1268,10 +1342,11 @@
    {
     "list": "r/scifi",
     "tier": "Not for them",
-    "score": 2.5
+    "score": 0
    }
   ],
-  "cover": 283860
+  "cover": 283860,
+  "ol": "OL27258W"
  },
  "blindsight-watts": {
   "title": "Blindsight",
@@ -1283,10 +1358,11 @@
    {
     "list": "r/scifi",
     "tier": "Not for them",
-    "score": 2.5
+    "score": 0
    }
   ],
-  "cover": 524560
+  "cover": 524560,
+  "ol": "OL8514692W"
  },
  "the-butcher-s-masquerade-dinniman": {
   "title": "The Butcher's Masquerade",
@@ -1301,7 +1377,8 @@
     "score": 5
    }
   ],
-  "cover": 15258912
+  "cover": 15258912,
+  "ol": "OL34721292W"
  },
  "light-bringer-brown": {
   "title": "Light Bringer",
@@ -1318,7 +1395,7 @@
    {
     "list": "mike",
     "tier": "A",
-    "score": 4.4
+    "score": 4.7
    },
    {
     "list": "Top Bins",
@@ -1326,7 +1403,8 @@
     "score": 5
    }
   ],
-  "cover": 15157697
+  "cover": 15157697,
+  "ol": "OL26353967W"
  },
  "morning-star-brown": {
   "title": "Morning Star",
@@ -1343,7 +1421,7 @@
    {
     "list": "mike",
     "tier": "A",
-    "score": 4.4
+    "score": 4.7
    },
    {
     "list": "Top Bins",
@@ -1351,7 +1429,8 @@
     "score": 5
    }
   ],
-  "cover": 8566174
+  "cover": 8566174,
+  "ol": "OL19650409W"
  },
  "the-hobbit-tolkien": {
   "title": "The Hobbit",
@@ -1368,10 +1447,11 @@
    {
     "list": "Top Bins",
     "tier": "Reread",
-    "score": 4.5
+    "score": 0
    }
   ],
-  "cover": 14627509
+  "cover": 14627509,
+  "ol": "OL27482W"
  },
  "columbus-day-alanson": {
   "title": "Columbus Day",
@@ -1386,7 +1466,8 @@
     "score": 5
    }
   ],
-  "cover": 10543524
+  "cover": 10543524,
+  "ol": "OL24145125W"
  },
  "this-inevitable-ruin-dinniman": {
   "title": "This Inevitable Ruin",
@@ -1401,7 +1482,8 @@
     "score": 5
    }
   ],
-  "cover": 15142977
+  "cover": 15142977,
+  "ol": "OL41914127W"
  },
  "golden-son-brown": {
   "title": "Golden Son",
@@ -1426,7 +1508,8 @@
     "score": 4
    }
   ],
-  "cover": 8454351
+  "cover": 8454351,
+  "ol": "OL19340986W"
  },
  "dark-age-brown": {
   "title": "Dark Age",
@@ -1451,7 +1534,8 @@
     "score": 4
    }
   ],
-  "cover": 8748017
+  "cover": 8748017,
+  "ol": "OL20072759W"
  },
  "because-i-killed-him-birde": {
   "title": "Because I Killed Him",
@@ -1466,7 +1550,8 @@
     "score": 5
    }
   ],
-  "cover": 15233499
+  "cover": 15233499,
+  "ol": "OL45689624W"
  },
  "the-gate-of-the-feral-gods-dinniman": {
   "title": "The Gate of the Feral Gods",
@@ -1481,7 +1566,8 @@
     "score": 5
    }
   ],
-  "cover": 15778190
+  "cover": 15778190,
+  "ol": "OL24848267W"
  },
  "the-dungeon-anarchist-s-cookbook-dinniman": {
   "title": "The Dungeon Anarchist's Cookbook",
@@ -1496,7 +1582,8 @@
     "score": 5
    }
   ],
-  "cover": 15777595
+  "cover": 15777595,
+  "ol": "OL24848242W"
  },
  "the-eye-of-the-bedlam-bride-dinniman": {
   "title": "The Eye of the Bedlam Bride",
@@ -1511,7 +1598,8 @@
     "score": 5
    }
   ],
-  "cover": 15258913
+  "cover": 15258913,
+  "ol": "OL36748104W"
  },
  "a-parade-of-horribles-dinniman": {
   "title": "A Parade of Horribles",
@@ -1526,7 +1614,8 @@
     "score": 5
    }
   ],
-  "cover": 15769650
+  "cover": 15769650,
+  "ol": "OL44344307W"
  },
  "carl-s-doomsday-scenario-dinniman": {
   "title": "Carl's Doomsday Scenario",
@@ -1541,7 +1630,8 @@
     "score": 5
    }
   ],
-  "cover": 11702962
+  "cover": 11702962,
+  "ol": "OL24848193W"
  },
  "dungeon-crawler-carl-dinniman": {
   "title": "Dungeon Crawler Carl",
@@ -1558,10 +1648,11 @@
    {
     "list": "mike",
     "tier": "B",
-    "score": 3.6
+    "score": 3.9
    }
   ],
-  "cover": 15143022
+  "cover": 15143022,
+  "ol": "OL24593432W"
  },
  "royal-assassin-hobb": {
   "title": "Royal Assassin",
@@ -1576,7 +1667,8 @@
     "score": 5
    }
   ],
-  "cover": 14093093
+  "cover": 14093093,
+  "ol": "OL27336080W"
  },
  "the-infinite-extent-taylor": {
   "title": "The Infinite Extent",
@@ -1591,7 +1683,8 @@
     "score": 5
    }
   ],
-  "cover": 15253208
+  "cover": 15253208,
+  "ol": "OL45967367W"
  },
  "all-these-worlds-taylor": {
   "title": "All These Worlds",
@@ -1606,7 +1699,8 @@
     "score": 5
    }
   ],
-  "cover": 12750210
+  "cover": 12750210,
+  "ol": "OL19742647W"
  },
  "for-we-are-many-taylor": {
   "title": "For We Are Many",
@@ -1621,7 +1715,8 @@
     "score": 5
    }
   ],
-  "cover": 11329842
+  "cover": 11329842,
+  "ol": "OL19742648W"
  },
  "agnes-aubert-s-mystical-cat-shelter-fawcett": {
   "title": "Agnes Aubert's Mystical Cat Shelter",
@@ -1636,7 +1731,8 @@
     "score": 4
    }
   ],
-  "cover": 15174440
+  "cover": 15174440,
+  "ol": "OL44983631W"
  },
  "starter-villain-scalzi": {
   "title": "Starter Villain",
@@ -1651,7 +1747,8 @@
     "score": 4
    }
   ],
-  "cover": 13472546
+  "cover": 13472546,
+  "ol": "OL28851765W"
  },
  "assassin-s-apprentice-hobb": {
   "title": "Assassin's Apprentice",
@@ -1666,7 +1763,8 @@
     "score": 4
    }
   ],
-  "cover": 4915230
+  "cover": 4915230,
+  "ol": "OL2707183W"
  },
  "we-ll-prescribe-you-a-cat-ishida": {
   "title": "We'll Prescribe You a Cat",
@@ -1695,7 +1793,8 @@
     "score": 4
    }
   ],
-  "cover": 15768670
+  "cover": 15768670,
+  "ol": "OL40592593W"
  },
  "kings-of-the-wyld-eames": {
   "title": "Kings of the Wyld",
@@ -1710,7 +1809,8 @@
     "score": 4
    }
   ],
-  "cover": 9252364
+  "cover": 9252364,
+  "ol": "OL20052661W"
  },
  "the-devils-abercrombie": {
   "title": "The Devils",
@@ -1725,7 +1825,8 @@
     "score": 4
    }
   ],
-  "cover": 15275207
+  "cover": 15275207,
+  "ol": "OL43508633W"
  },
  "the-sword-of-kaigen-wang": {
   "title": "The Sword of Kaigen",
@@ -1740,7 +1841,8 @@
     "score": 4
    }
   ],
-  "cover": 10447029
+  "cover": 10447029,
+  "ol": "OL22135532W"
  },
  "the-blacktongue-thief-buehlman": {
   "title": "The Blacktongue Thief",
@@ -1755,7 +1857,8 @@
     "score": 4
    }
   ],
-  "cover": 10622593
+  "cover": 10622593,
+  "ol": "OL21698532W"
  },
  "between-two-fires-buehlman": {
   "title": "Between Two Fires",
@@ -1770,7 +1873,8 @@
     "score": 4
    }
   ],
-  "cover": 8044643
+  "cover": 8044643,
+  "ol": "OL16585704W"
  },
  "iron-gold-brown": {
   "title": "Iron Gold",
@@ -1787,7 +1891,7 @@
    {
     "list": "mike",
     "tier": "A",
-    "score": 4.4
+    "score": 4.6
    },
    {
     "list": "Top Bins",
@@ -1795,7 +1899,8 @@
     "score": 3.4
    }
   ],
-  "cover": 14511722
+  "cover": 14511722,
+  "ol": "OL19726995W"
  },
  "redshirts-scalzi": {
   "title": "Redshirts",
@@ -1810,7 +1915,8 @@
     "score": 4
    }
   ],
-  "cover": 7238735
+  "cover": 7238735,
+  "ol": "OL16564627W"
  },
  "heaven-s-river-taylor": {
   "title": "Heaven's River",
@@ -1825,7 +1931,8 @@
     "score": 4
    }
   ],
-  "cover": 10522898
+  "cover": 10522898,
+  "ol": "OL23705087W"
  },
  "ender-in-exile-card": {
   "title": "Ender in Exile",
@@ -1840,7 +1947,8 @@
     "score": 3
    }
   ],
-  "cover": 9317131
+  "cover": 9317131,
+  "ol": "OL49485W"
  },
  "dracula-stoker": {
   "title": "Dracula",
@@ -1855,7 +1963,8 @@
     "score": 3
    }
   ],
-  "cover": 12216503
+  "cover": 12216503,
+  "ol": "OL85892W"
  },
  "exhalation-chiang": {
   "title": "Exhalation",
@@ -1870,7 +1979,8 @@
     "score": 3
    }
   ],
-  "cover": 8793546
+  "cover": 8793546,
+  "ol": "OL20149336W"
  },
  "if-cats-disappeared-from-the-world-kawamura": {
   "title": "If Cats Disappeared from the World",
@@ -1899,7 +2009,8 @@
     "score": 3
    }
   ],
-  "cover": 10512250
+  "cover": 10512250,
+  "ol": "OL23517025W"
  },
  "american-gods-gaiman": {
   "title": "American Gods",
@@ -1914,7 +2025,8 @@
     "score": 2
    }
   ],
-  "cover": 8494659
+  "cover": 8494659,
+  "ol": "OL679360W"
  },
  "exoplanet-percy": {
   "title": "Exoplanet",
@@ -1929,7 +2041,8 @@
     "score": 1
    }
   ],
-  "cover": 15288868
+  "cover": 15288868,
+  "ol": "OL46590130W"
  },
  "a-knight-of-the-seven-kingdoms-martin": {
   "title": "A Knight of the Seven Kingdoms",
@@ -1944,7 +2057,8 @@
     "score": 5
    }
   ],
-  "cover": 11445490
+  "cover": 11445490,
+  "ol": "OL17553509W"
  },
  "dune-messiah-herbert": {
   "title": "Dune Messiah",
@@ -1956,10 +2070,11 @@
    {
     "list": "mike",
     "tier": "A",
-    "score": 4.4
+    "score": 4.5
    }
   ],
-  "cover": 980253
+  "cover": 980253,
+  "ol": "OL893461W"
  },
  "ready-player-two-cline": {
   "title": "Ready Player Two",
@@ -1974,7 +2089,8 @@
     "score": 4.4
    }
   ],
-  "cover": 10250001
+  "cover": 10250001,
+  "ol": "OL20907281W"
  },
  "shift-howey": {
   "title": "Shift",
@@ -1986,7 +2102,7 @@
    {
     "list": "mike",
     "tier": "A",
-    "score": 4.4
+    "score": 4.3
    },
    {
     "list": "Top Bins",
@@ -1994,7 +2110,8 @@
     "score": 4.6
    }
   ],
-  "cover": 11712987
+  "cover": 11712987,
+  "ol": "OL17366206W"
  },
  "children-of-dune-herbert": {
   "title": "Children of Dune",
@@ -2006,7 +2123,7 @@
    {
     "list": "mike",
     "tier": "A",
-    "score": 4.4
+    "score": 4.2
    },
    {
     "list": "Top Bins",
@@ -2014,7 +2131,8 @@
     "score": 4.6
    }
   ],
-  "cover": 6976407
+  "cover": 6976407,
+  "ol": "OL893516W"
  },
  "dust-howey": {
   "title": "Dust",
@@ -2026,7 +2144,7 @@
    {
     "list": "mike",
     "tier": "A",
-    "score": 4.4
+    "score": 4.1
    },
    {
     "list": "Top Bins",
@@ -2034,7 +2152,8 @@
     "score": 2
    }
   ],
-  "cover": 8992917
+  "cover": 8992917,
+  "ol": "OL20330197W"
  },
  "upgrade-crouch": {
   "title": "Upgrade",
@@ -2046,10 +2165,11 @@
    {
     "list": "mike",
     "tier": "B",
-    "score": 3.6
+    "score": 3.8
    }
   ],
-  "cover": 13236900
+  "cover": 13236900,
+  "ol": "OL26672478W"
  },
  "the-iliad-homer": {
   "title": "The Iliad",
@@ -2061,10 +2181,11 @@
    {
     "list": "mike",
     "tier": "B",
-    "score": 3.6
+    "score": 3.7
    }
   ],
-  "cover": 14546467
+  "cover": 14546467,
+  "ol": "OL36997893W"
  },
  "god-emperor-of-dune-herbert": {
   "title": "God Emperor of Dune",
@@ -2076,10 +2197,11 @@
    {
     "list": "mike",
     "tier": "B",
-    "score": 3.6
+    "score": 3.5
    }
   ],
-  "cover": 6711531
+  "cover": 6711531,
+  "ol": "OL893515W"
  },
  "the-odyssey-homer": {
   "title": "The Odyssey",
@@ -2091,7 +2213,7 @@
    {
     "list": "mike",
     "tier": "B",
-    "score": 3.6
+    "score": 3.5
    }
   ],
   "cover": 15345017
@@ -2106,10 +2228,11 @@
    {
     "list": "mike",
     "tier": "B",
-    "score": 3.6
+    "score": 3.5
    }
   ],
-  "cover": 8057301
+  "cover": 8057301,
+  "ol": "OL5738259W"
  },
  "player-piano-vonnegut": {
   "title": "Player Piano",
@@ -2121,10 +2244,11 @@
    {
     "list": "mike",
     "tier": "B",
-    "score": 3.6
+    "score": 3.5
    }
   ],
-  "cover": 280246
+  "cover": 280246,
+  "ol": "OL98484W"
  },
  "the-road-mccarthy": {
   "title": "The Road",
@@ -2136,7 +2260,7 @@
    {
     "list": "mike",
     "tier": "B",
-    "score": 3.6
+    "score": 3.3
    },
    {
     "list": "Top Bins",
@@ -2144,7 +2268,8 @@
     "score": 3.4
    }
   ],
-  "cover": 198120
+  "cover": 198120,
+  "ol": "OL40873W"
  },
  "artemis-weir": {
   "title": "Artemis",
@@ -2156,10 +2281,11 @@
    {
     "list": "mike",
     "tier": "B",
-    "score": 3.6
+    "score": 3.2
    }
   ],
-  "cover": 8235551
+  "cover": 8235551,
+  "ol": "OL17837968W"
  },
  "memoirs-and-misinformation-vachon": {
   "title": "Memoirs and Misinformation",
@@ -2174,7 +2300,8 @@
     "score": 2.7
    }
   ],
-  "cover": 10236459
+  "cover": 10236459,
+  "ol": "OL20899627W"
  },
  "the-return-of-the-king-tolkien": {
   "title": "The Return of the King",
@@ -2189,7 +2316,8 @@
     "score": 5
    }
   ],
-  "cover": 14627062
+  "cover": 14627062,
+  "ol": "OL27455W"
  },
  "the-egg-weir": {
   "title": "The Egg",
@@ -2204,7 +2332,8 @@
     "score": 4.6
    }
   ],
-  "cover": 8445948
+  "cover": 8445948,
+  "ol": "OL17365207W"
  },
  "fourth-wing-yarros": {
   "title": "Fourth Wing",
@@ -2219,7 +2348,8 @@
     "score": 4.6
    }
   ],
-  "cover": 14407898
+  "cover": 14407898,
+  "ol": "OL29226517W"
  },
  "the-hero-of-ages-sanderson": {
   "title": "The Hero of Ages",
@@ -2234,7 +2364,8 @@
     "score": 4.6
    }
   ],
-  "cover": 14658094
+  "cover": 14658094,
+  "ol": "OL5738154W"
  },
  "stories-of-your-life-and-others-chiang": {
   "title": "Stories of Your Life and Others",
@@ -2249,7 +2380,8 @@
     "score": 4.6
    }
   ],
-  "cover": 524046
+  "cover": 524046,
+  "ol": "OL6216050W"
  },
  "mistborn-the-final-empire-sanderson": {
   "title": "Mistborn: The Final Empire",
@@ -2264,7 +2396,8 @@
     "score": 4.6
    }
   ],
-  "cover": 11329782
+  "cover": 11329782,
+  "ol": "OL16044142W"
  },
  "the-alchemist-coelho": {
   "title": "The Alchemist",
@@ -2279,7 +2412,8 @@
     "score": 4.6
    }
   ],
-  "cover": 15447789
+  "cover": 15447789,
+  "ol": "OL38251465W"
  },
  "the-lies-of-locke-lamora-lynch": {
   "title": "The Lies of Locke Lamora",
@@ -2294,7 +2428,8 @@
     "score": 4.6
    }
   ],
-  "cover": 6307636
+  "cover": 6307636,
+  "ol": "OL8369445W"
  },
  "the-two-towers-tolkien": {
   "title": "The Two Towers",
@@ -2309,7 +2444,8 @@
     "score": 4
    }
   ],
-  "cover": 14627564
+  "cover": 14627564,
+  "ol": "OL27479W"
  },
  "malice-gwynne": {
   "title": "Malice",
@@ -2324,7 +2460,8 @@
     "score": 4
    }
   ],
-  "cover": 8458717
+  "cover": 8458717,
+  "ol": "OL19347291W"
  },
  "the-metamorphosis-kafka": {
   "title": "The Metamorphosis",
@@ -2339,7 +2476,8 @@
     "score": 4
    }
   ],
-  "cover": 15115708
+  "cover": 15115708,
+  "ol": "OL43033722W"
  },
  "valor-gwynne": {
   "title": "Valor",
@@ -2354,7 +2492,8 @@
     "score": 4
    }
   ],
-  "cover": 14416784
+  "cover": 14416784,
+  "ol": "OL19988343W"
  },
  "the-giver-lowry": {
   "title": "The Giver",
@@ -2369,7 +2508,8 @@
     "score": 4
    }
   ],
-  "cover": 8352502
+  "cover": 8352502,
+  "ol": "OL1846076W"
  },
  "the-fellowship-of-the-ring-tolkien": {
   "title": "The Fellowship of the Ring",
@@ -2384,7 +2524,8 @@
     "score": 4
    }
   ],
-  "cover": 14627060
+  "cover": 14627060,
+  "ol": "OL27513W"
  },
  "sunrise-on-the-reaping-collins": {
   "title": "Sunrise on the Reaping",
@@ -2399,7 +2540,8 @@
     "score": 4
    }
   ],
-  "cover": 14847911
+  "cover": 14847911,
+  "ol": "OL43426400W"
  },
  "messenger-lowry": {
   "title": "Messenger",
@@ -2414,7 +2556,8 @@
     "score": 4
    }
   ],
-  "cover": 394420
+  "cover": 394420,
+  "ol": "OL1846138W"
  },
  "the-prisoner-of-cell-25-evans": {
   "title": "The Prisoner of Cell 25",
@@ -2429,7 +2572,8 @@
     "score": 4
    }
   ],
-  "cover": 7263654
+  "cover": 7263654,
+  "ol": "OL16807911W"
  },
  "the-final-spark-evans": {
   "title": "The Final Spark",
@@ -2445,7 +2589,8 @@
    }
   ],
   "unsure": true,
-  "cover": 9329826
+  "cover": 9329826,
+  "ol": "OL19720242W"
  },
  "iron-flame-yarros": {
   "title": "Iron Flame",
@@ -2460,7 +2605,8 @@
     "score": 4
    }
   ],
-  "cover": 14405746
+  "cover": 14405746,
+  "ol": "OL34028551W"
  },
  "threshing-day-yarros": {
   "title": "Threshing Day",
@@ -2475,7 +2621,8 @@
     "score": 4
    }
   ],
-  "cover": 15260919
+  "cover": 15260919,
+  "ol": "OL45870364W"
  },
  "red-city-lu": {
   "title": "Red City",
@@ -2490,7 +2637,8 @@
     "score": 4
    }
   ],
-  "cover": 15127842
+  "cover": 15127842,
+  "ol": "OL44092551W"
  },
  "network-effect-wells": {
   "title": "Network Effect",
@@ -2505,7 +2653,8 @@
     "score": 4
    }
   ],
-  "cover": 9426689
+  "cover": 9426689,
+  "ol": "OL20735675W"
  },
  "artificial-condition-wells": {
   "title": "Artificial Condition",
@@ -2520,7 +2669,8 @@
     "score": 4
    }
   ],
-  "cover": 10537139
+  "cover": 10537139,
+  "ol": "OL19747311W"
  },
  "the-secret-of-secrets-brown": {
   "title": "The Secret of Secrets",
@@ -2535,7 +2685,8 @@
     "score": 4
    }
   ],
-  "cover": 15200463
+  "cover": 15200463,
+  "ol": "OL42542598W"
  },
  "a-psalm-for-the-wild-built-chambers": {
   "title": "A Psalm for the Wild-Built",
@@ -2550,7 +2701,8 @@
     "score": 4
    }
   ],
-  "cover": 10476616
+  "cover": 10476616,
+  "ol": "OL22561871W"
  },
  "onyx-storm-yarros": {
   "title": "Onyx Storm",
@@ -2565,7 +2717,8 @@
     "score": 3.4
    }
   ],
-  "cover": 14826089
+  "cover": 14826089,
+  "ol": "OL41943074W"
  },
  "gathering-blue-lowry": {
   "title": "Gathering Blue",
@@ -2580,7 +2733,8 @@
     "score": 3.4
    }
   ],
-  "cover": 2231110
+  "cover": 2231110,
+  "ol": "OL1846069W"
  },
  "chain-gang-all-stars-adjei-brenyah": {
   "title": "Chain-Gang All-Stars",
@@ -2595,7 +2749,8 @@
     "score": 3.4
    }
   ],
-  "cover": 13334374
+  "cover": 13334374,
+  "ol": "OL27558010W"
  },
  "machine-learning-howey": {
   "title": "Machine Learning",
@@ -2610,7 +2765,8 @@
     "score": 3.4
    }
   ],
-  "cover": 10533875
+  "cover": 10533875,
+  "ol": "OL19217669W"
  },
  "the-well-of-ascension-sanderson": {
   "title": "The Well of Ascension",
@@ -2625,7 +2781,8 @@
     "score": 3.4
    }
   ],
-  "cover": 14658341
+  "cover": 14658341,
+  "ol": "OL5738150W"
  },
  "a-short-stay-in-hell-peck": {
   "title": "A Short Stay in Hell",
@@ -2641,7 +2798,8 @@
    }
   ],
   "unsure": true,
-  "cover": 13012357
+  "cover": 13012357,
+  "ol": "OL16653954W"
  },
  "royal-jelly-dahl": {
   "title": "Royal Jelly",
@@ -2656,7 +2814,8 @@
     "score": 3.4
    }
   ],
-  "cover": 9159048
+  "cover": 9159048,
+  "ol": "OL20504271W"
  },
  "i-who-have-never-known-men-harpman": {
   "title": "I Who Have Never Known Men",
@@ -2685,7 +2844,8 @@
     "score": 3.4
    }
   ],
-  "cover": 15154430
+  "cover": 15154430,
+  "ol": "OL44660267W"
  },
  "son-lowry": {
   "title": "Son",
@@ -2700,7 +2860,8 @@
     "score": 3.4
    }
   ],
-  "cover": 7252888
+  "cover": 7252888,
+  "ol": "OL16636993W"
  },
  "circe-miller": {
   "title": "Circe",
@@ -2715,7 +2876,8 @@
     "score": 3.4
    }
   ],
-  "cover": 8739376
+  "cover": 8739376,
+  "ol": "OL18012166W"
  },
  "rise-of-the-elgen-evans": {
   "title": "Rise of the Elgen",
@@ -2744,7 +2906,8 @@
     "score": 3.4
    }
   ],
-  "cover": 12013488
+  "cover": 12013488,
+  "ol": "OL19753589W"
  },
  "the-restaurant-at-the-end-of-the-universe-adams": {
   "title": "The Restaurant at the End of the Universe",
@@ -2759,7 +2922,8 @@
     "score": 3.4
    }
   ],
-  "cover": 12714921
+  "cover": 12714921,
+  "ol": "OL2163655W"
  },
  "hunt-for-jade-dragon-evans": {
   "title": "Hunt for Jade Dragon",
@@ -2775,7 +2939,8 @@
    }
   ],
   "unsure": true,
-  "cover": 15245235
+  "cover": 15245235,
+  "ol": "OL17051848W"
  },
  "a-prayer-for-the-crown-shy-chambers": {
   "title": "A Prayer for the Crown-Shy",
@@ -2790,7 +2955,8 @@
     "score": 3.4
    }
   ],
-  "cover": 12860009
+  "cover": 12860009,
+  "ol": "OL25957788W"
  },
  "elgen-guard-general-handbook-evans": {
   "title": "Elgen Guard General Handbook",
@@ -2805,7 +2971,8 @@
     "score": 3.4
    }
   ],
-  "cover": 15108059
+  "cover": 15108059,
+  "ol": "OL25136358W"
  },
  "so-long-and-thanks-for-all-the-fish-adams": {
   "title": "So Long, and Thanks for All the Fish",
@@ -2820,7 +2987,8 @@
     "score": 3.4
    }
   ],
-  "cover": 11465415
+  "cover": 11465415,
+  "ol": "OL2163719W"
  },
  "exit-strategy-wells": {
   "title": "Exit Strategy",
@@ -2835,7 +3003,8 @@
     "score": 3.4
    }
   ],
-  "cover": 10692785
+  "cover": 10692785,
+  "ol": "OL19763338W"
  },
  "fugitive-telemetry-wells": {
   "title": "Fugitive Telemetry",
@@ -2850,7 +3019,8 @@
     "score": 3.4
    }
   ],
-  "cover": 10104879
+  "cover": 10104879,
+  "ol": "OL20805971W"
  },
  "compulsory-wells": {
   "title": "Compulsory",
@@ -2879,7 +3049,8 @@
     "score": 2.6
    }
   ],
-  "cover": 7646168
+  "cover": 7646168,
+  "ol": "OL17471996W"
  },
  "the-house-in-the-cerulean-sea-klune": {
   "title": "The House in the Cerulean Sea",
@@ -2894,7 +3065,8 @@
     "score": 2.6
    }
   ],
-  "cover": 9312772
+  "cover": 9312772,
+  "ol": "OL20656224W"
  },
  "verity-vox-and-the-curse-of-foxfire-martin": {
   "title": "Verity Vox and the Curse of Foxfire",
@@ -2923,7 +3095,8 @@
     "score": 2.6
    }
   ],
-  "cover": 15245238
+  "cover": 15245238,
+  "ol": "OL17223842W"
  },
  "life-the-universe-and-everything-adams": {
   "title": "Life, the Universe and Everything",
@@ -2938,7 +3111,8 @@
     "score": 2.6
    }
   ],
-  "cover": 8569244
+  "cover": 8569244,
+  "ol": "OL2163623W"
  },
  "plugged-colfer": {
   "title": "Plugged",
@@ -2953,7 +3127,8 @@
     "score": 2.6
    }
   ],
-  "cover": 8347406
+  "cover": 8347406,
+  "ol": "OL15991743W"
  },
  "rapport-wells": {
   "title": "Rapport",
@@ -2968,7 +3143,8 @@
     "score": 2.6
    }
   ],
-  "cover": 15162531
+  "cover": 15162531,
+  "ol": "OL44581146W"
  },
  "and-another-thing-colfer": {
   "title": "And Another Thing...",
@@ -2983,7 +3159,8 @@
     "score": 2.6
    }
   ],
-  "cover": 7143006
+  "cover": 7143006,
+  "ol": "OL5725953W"
  },
  "the-last-question-asimov": {
   "title": "The Last Question",
@@ -2998,7 +3175,8 @@
     "score": 2
    }
   ],
-  "cover": 14414350
+  "cover": 14414350,
+  "ol": "OL24138848W"
  },
  "there-will-come-soft-rains-bradbury": {
   "title": "There Will Come Soft Rains",
@@ -3013,7 +3191,8 @@
     "score": 2
    }
   ],
-  "cover": 7511099
+  "cover": 7511099,
+  "ol": "OL17404123W"
  },
  "system-collapse-wells": {
   "title": "System Collapse",
@@ -3028,7 +3207,8 @@
     "score": 2
    }
   ],
-  "cover": 13127133
+  "cover": 13127133,
+  "ol": "OL33402895W"
  },
  "mostly-harmless-adams": {
   "title": "Mostly Harmless",
@@ -3043,7 +3223,8 @@
     "score": 2
    }
   ],
-  "cover": 11465755
+  "cover": 11465755,
+  "ol": "OL2163638W"
  },
  "home-habitat-range-niche-territory-wells": {
   "title": "Home: Habitat, Range, Niche, Territory",
@@ -3058,7 +3239,8 @@
     "score": 1
    }
   ],
-  "cover": 10874214
+  "cover": 10874214,
+  "ol": "OL24349461W"
  },
  "harry-potter-and-the-half-blood-prince-rowling": {
   "title": "Harry Potter and the Half-Blood Prince",
@@ -3070,10 +3252,11 @@
    {
     "list": "Top Bins",
     "tier": "Reread",
-    "score": 4.5
+    "score": 0
    }
   ],
-  "cover": 10716273
+  "cover": 10716273,
+  "ol": "OL82565W"
  },
  "harry-potter-and-the-deathly-hallows-rowling": {
   "title": "Harry Potter and the Deathly Hallows",
@@ -3085,10 +3268,11 @@
    {
     "list": "Top Bins",
     "tier": "Reread",
-    "score": 4.5
+    "score": 0
    }
   ],
-  "cover": 15158660
+  "cover": 15158660,
+  "ol": "OL82586W"
  },
  "harry-potter-and-the-order-of-the-phoenix-rowling": {
   "title": "Harry Potter and the Order of the Phoenix",
@@ -3100,9 +3284,10 @@
    {
     "list": "Top Bins",
     "tier": "Reread",
-    "score": 4.5
+    "score": 0
    }
   ],
-  "cover": 15158666
+  "cover": 15158666,
+  "ol": "OL82548W"
  }
 }

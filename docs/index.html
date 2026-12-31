@@ -61,6 +61,19 @@ dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100vw - 24px))
 dialog::backdrop{background:#1c0f0dc0}
 dialog form{padding:20px;display:grid;gap:12px}dialog h2{font-size:24px}
 dialog label,footer label{display:grid;gap:4px;font-weight:600;font-size:15px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#det{width:min(640px,100vw);max-width:none;max-height:none;height:100dvh;margin:0 auto;border-radius:0}
+#dt{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+#dt .top{background:var(--red);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 18px 24px}
+#dt .top .l{color:#fff}#dt .top p{margin:2px 0}#dt .top .bk{display:flex;justify-content:space-between;margin-bottom:14px}
+#dt .top .bk button{background:#a82111;color:#fff}
+#dt .hd{display:flex;gap:18px;align-items:flex-end}#dt .cv{width:112px;height:168px;font-size:17px;box-shadow:8px 8px 0 #8f1b0c}
+#dt h2{font-size:26px;overflow-wrap:anywhere}#dt h3{font-size:20px;margin:26px 0 6px}
+#dt .in{padding:0 18px}#dt .in>.acts{margin-top:18px}
+.o{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.o a{color:var(--link);font-weight:600;min-height:32px;display:inline-flex;align-items:center}.o p{margin:0;color:var(--dim);font-size:14px}
+.o input{width:92px;text-align:right}.o strong{font:800 20px Gabarito,sans-serif;text-align:right}
+.low{background:var(--sun);color:#22110e;border-radius:8px;padding:1px 8px;font-size:13px;font-weight:600;margin-left:6px}
+.rt{font-size:14px;color:var(--dim)}.rt b{color:var(--ink)}
 #toast{position:fixed;z-index:9;left:50%;translate:-50%;bottom:calc(18px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);border-radius:26px;padding:4px 6px 4px 18px;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100vw - 24px)}
 #toast span{padding-block:10px}#toast button{background:none;color:var(--sun)}@media(prefers-color-scheme:dark){#toast button{color:#b32413}}
 </style></head><body>
@@ -75,8 +88,9 @@ dialog label,footer label{display:grid;gap:4px;font-weight:600;font-size:15px}.t
 <div id="mine" hidden><h2>Already in your app</h2><ul id="minel"></ul></div>
 <div id="web" hidden><h2>Found online</h2><p class="note" id="webnote" role="status"></p><ul id="webl"></ul><button id="more" data-a="more" hidden>Show more</button></div>
 </section></main>
-<footer><div class="w"><label>Amazon store for the buy links<select id="store"></select></label>
+<footer><div class="w"><label>Your Amazon store<select id="store"></select></label>
 <div><b>Backup</b><p class="note" style="margin:2px 0 8px">Your lists are saved on this device only. Save a copy now and then, or to move to another device.</p><div class="acts"><button data-a="export">Save a copy</button><button data-a="import">Load a copy</button><input id="file" type="file" accept=".json,application/json" hidden></div></div></div></footer>
+<dialog id="det" aria-labelledby="dt-h"><div id="dt"></div></dialog>
 <dialog id="dlg" aria-labelledby="dh"><form method="dialog" id="df"><h2 id="dh"></h2><p id="dl" class="note" style="margin:0"></p>
 <label>Title<input id="d-title" required maxlength="200"></label><label>Author<input id="d-author" maxlength="200"></label>
 <div class="two"><label>Series<input id="d-series" maxlength="200"></label><label>Book number<input id="d-num" inputmode="decimal" maxlength="8"></label></div>
@@ -84,4 +98,4 @@ dialog label,footer label{display:grid;gap:4px;font-weight:600;font-size:15px}.t
 <label>Finished on<input id="d-done" type="date"></label><label>Notes<textarea id="d-notes" rows="3" maxlength="4000"></textarea></label>
 <div class="acts"><button class="go" value="save">Save</button><button type="button" data-a="close">Cancel</button><button type="button" data-a="del" id="d-del">Remove</button></div></form></dialog>
 <div id="toast" role="status" hidden><span></span><button data-a="undo">Undo</button></div>
-<script src="app.js"></script></body></html>
+<script src="app.js?v=2"></script></body></html>

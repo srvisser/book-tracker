@@ -5,6 +5,15 @@ const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const norm=t=>String(t??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const LISTS={reading:'Reading now',want:'Want to read',done:'Finished',idea:'Ideas'};
 const STORES=['amazon.de','amazon.nl','amazon.com','amazon.co.uk','amazon.com.be','amazon.fr','amazon.es','amazon.it','amazon.ie','amazon.pl','amazon.se','amazon.ca','amazon.com.au'];
+const find=b=>encodeURIComponent((b.title+' '+b.author.split(' and ')[0]).trim());
+const SHOPS=[                             // ids are saved with the prices: never rename them
+  {id:'eurobuch',name:'Eurobuch',note:'Compares many shops, new and used',url:b=>'https://www.eurobuch.de/search_results.php?title='+encodeURIComponent(b.title)+'&author='+encodeURIComponent(last(b.author))},
+  {id:'amazon',name:'Amazon',note:'New and used',url:b=>`https://www.${S.store}/s?k=${find(b)}`},
+  {id:'thalia',name:'Thalia',note:'New',url:b=>'https://www.thalia.de/suche?sq='+find(b)},
+  {id:'hugendubel',name:'Hugendubel',note:'New',url:b=>'https://www.hugendubel.de/de/search?q='+find(b)},
+  {id:'genialokal',name:'genialokal',note:'New, through local bookshops',url:b=>'https://www.genialokal.de/Suche/?q='+find(b)},
+  {id:'medimops',name:'medimops',note:'Used',url:b=>'https://www.medimops.de/produkte-C0/?fcIsSearch=1&searchparam='+find(b)},
+  {id:'booklooker',name:'booklooker',note:'Used, private sellers and shops',url:b=>'https://www.booklooker.de/B%C3%BCcher/Angebote/autor='+encodeURIComponent(last(b.author))+'&titel='+encodeURIComponent(b.title)}];
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 
 /* ---- saved state ---- */
@@ -16,7 +25,13 @@ function cleanBook(b){
     status:Object.hasOwn(LISTS,b.status)?b.status:'want',rating:Math.min(5,Math.max(0,Math.round(+b.rating)||0)),
     done:/^\d{4}-\d\d-\d\d$/.test(b.done)?b.done:'',notes:str(b.notes,4000),cover:Number.isInteger(b.cover)&&b.cover>0?b.cover:0,
     year:Number.isInteger(b.year)?b.year:0,at:+b.at||0,unsure:!!b.unsure,
+    ol:/^OL\d+W$/.test(b.ol)?b.ol:'',prices:cleanPrices(b.prices),
     lists:Array.isArray(b.lists)?b.lists.slice(0,20).map(l=>({list:str(l?.list,40),tier:str(l?.tier,40),score:+l?.score||0})):[]};
+}
+function cleanPrices(p){
+  const o={};
+  if(p&&typeof p==='object')for(const s of SHOPS){const v=p[s.id];if(v&&+v.p>0&&+v.p<1e5)o[s.id]={p:+v.p,at:+v.at||0}}
+  return o;
 }
 function clean(d){
   if(!d||typeof d!=='object'||!d.books||typeof d.books!=='object')return null;
@@ -52,11 +67,18 @@ function cover(b,size='M'){
   const[c,i]=hue(b.series||b.title);
   return`<div class="cv" style="background:${c};color:${i}" aria-hidden="true"><b>${esc(b.title)}</b><i>${esc(b.author)}</i>${b.cover?`<img loading="lazy" alt="" src="https://covers.openlibrary.org/b/id/${b.cover}-${size}.jpg?default=false">`:''}</div>`;
 }
-const buy=b=>`<a class="buy" target="_blank" rel="noopener" href="https://www.${S.store}/s?k=${encodeURIComponent((b.title+' '+b.author).trim())}">Amazon</a>`;
 const by=b=>(b.author?`<button class="l" data-a="by" data-kind="author" data-q="${esc(b.author)}">${esc(b.author)}</button>`:'')+
   (b.series?`<p><button class="l" data-a="by" data-kind="series" data-q="${esc(b.series)}">${esc(b.series)}</button>${b.num?' book '+esc(b.num):''}</p>`:'');
 const stars=n=>n?`<span class="st" role="img" aria-label="${n} of 5 stars">${'★'.repeat(n)+'☆'.repeat(5-n)}</span>`:'';
 const btn=(to,label,cls='')=>`<button class="${cls}" data-a="move" data-to="${to}">${label}</button>`;
+const avg=b=>{const l=b.lists.filter(x=>x.score>0);return l.length?l.reduce((n,x)=>n+x.score,0)/l.length:0};
+const online=b=>b.ol&&Object.hasOwn(R,b.ol)?R[b.ol]:null;
+function rates(b){
+  const o=online(b),t=avg(b),p=[];
+  if(t)p.push(`Tier lists <b>${t.toFixed(1)}</b> (${b.lists.filter(x=>x.score>0).length})`);
+  if(o?.c)p.push(`Open Library <b>${o.a.toFixed(1)}</b> (${o.c.toLocaleString('en-GB')})`);
+  return p.length?`<p class="rt">${p.join(' · ')}</p>`:'';
+}
 const nice=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 function row(id,showList){
   const b=S.books[id],s=b.status;
@@ -64,17 +86,19 @@ function row(id,showList){
   const info=[showList?LISTS[s]:'',s==='done'&&b.done?'Finished '+nice(b.done):''].filter(Boolean).join(', ');
   return`<li class="r" data-id="${esc(id)}">${cover(b)}<div><button class="t" data-a="open">${esc(b.title)}</button><br>${by(b)}`+
    (info?`<p>${esc(info)}</p>`:'')+(b.rating?stars(b.rating):'')+
-   (b.lists.length&&s!=='done'?`<p class="tier">${esc(b.lists.map(l=>l.list+': '+l.tier).join(' · '))}</p>`:'')+
+   (s==='done'?'':rates(b))+
    (b.unsure?'<p class="tier">The cover was hard to read, so check this title.</p>':'')+
-   `<div class="acts">${act}${s==='done'?'':buy(b)}${s==='idea'?'<button data-a="drop">Not for me</button>':''}</div></div></li>`;
+   `<div class="acts">${act}${s==='idea'?'<button data-a="drop">Not for me</button>':''}</div></div></li>`;
 }
 const SORTS={
   best:['Best tiers',(a,b)=>b.lists.length-a.lists.length||avg(b)-avg(a)||cmp(a.title,b.title)],
+  online:['Online rating',(a,b)=>fair(b)-fair(a)||cmp(a.title,b.title)],
   recent:['Newest first',(a,b)=>(b.done||'').localeCompare(a.done||'')||b.at-a.at||cmp(a.title,b.title)],
   title:['Title',(a,b)=>cmp(short(a.title),short(b.title))],
   author:['Author',(a,b)=>cmp(last(a.author),last(b.author))||cmp(a.series,b.series)||(+a.num||99)-(+b.num||99)||cmp(a.title,b.title)],
   series:['Series',(a,b)=>!a.series-!b.series||cmp(a.series,b.series)||(+a.num||99)-(+b.num||99)||cmp(a.title,b.title)]};
-const cmp=(a,b)=>a.localeCompare(b,'en',{sensitivity:'base',numeric:true}),avg=b=>b.lists.length?b.lists.reduce((n,l)=>n+l.score,0)/b.lists.length:0;
+const cmp=(a,b)=>a.localeCompare(b,'en',{sensitivity:'base',numeric:true});
+const fair=b=>{const o=online(b);return o?.c?(o.a*o.c+3.7*20)/(o.c+20):0};   // few votes count for less
 const matches=(b,q,kind='all')=>{const t=norm(kind==='all'?[b.title,b.author,b.series].join(' '):b[kind]);return norm(q).split(' ').every(w=>t.includes(w))};
 let tab='want',sorts={want:'recent',done:'recent',idea:'best'},results=[],found=null;
 const TABS=['want','done','idea','find'],HASH={want:'want',done:'finished',idea:'ideas',find:'find'};
@@ -82,7 +106,7 @@ const ids=s=>Object.keys(S.books).filter(k=>S.books[k].status===s);
 
 function draw(){
   const now=ids('reading').sort((a,b)=>S.books[b].at-S.books[a].at);
-  $('now').innerHTML=now.map(id=>{const b=S.books[id];return`<div class="cur" data-id="${esc(id)}">${cover(b,'L')}<div><p>Reading now</p><h2><button class="t" style="font:inherit" data-a="open">${esc(b.title)}</button></h2>${by(b)}<div class="acts">${btn('done','Finished','sun')}${buy(b)}</div></div></div>`}).join('')||'<p>No book on the go. Press Start reading on one from your list.</p>';
+  $('now').innerHTML=now.map(id=>{const b=S.books[id];return`<div class="cur" data-id="${esc(id)}">${cover(b,'L')}<div><p>Reading now</p><h2><button class="t" style="font:inherit" data-a="open">${esc(b.title)}</button></h2>${by(b)}<div class="acts">${btn('done','Finished','sun')}<button class="buy" data-a="open">Details</button></div></div></div>`}).join('')||'<p>No book on the go. Press Start reading on one from your list.</p>';
   $('tabs').innerHTML=TABS.map(t=>`<button data-a="tab" data-t="${t}" ${t===tab?'aria-current="page"':''}>${{want:'To read',done:'Finished',idea:'Ideas',find:'Search'}[t]}${t==='find'?'':` <small>${ids(t).length}</small>`}</button>`).join('');
   $('lib').hidden=tab==='find';$('find').hidden=tab!=='find';
   if(tab==='find')return drawFind();
@@ -91,7 +115,7 @@ function draw(){
   const hit=all.filter(k=>matches(S.books[k],q)).sort((a,b)=>SORTS[s][1](S.books[a],S.books[b]));
   document.querySelector('.bar').hidden=!all.length;
   const y=today().slice(0,4),n=all.filter(k=>S.books[k].done.startsWith(y)).length;
-  $('libnote').textContent=!all.length?'':q&&!hit.length?'Nothing in this list matches. Try the Search tab.':tab==='idea'?'From the tier lists you saved. The tiers are other people’s opinions.':tab==='done'?`${n} finished in ${y}.`:'';
+  $('libnote').textContent=!all.length?'':q&&!hit.length?'Nothing in this list matches. Try the Search tab.':tab==='idea'?'Ratings are out of 5, with the number of lists or votes behind them. Tap a title for prices and the library.':tab==='done'?`${n} finished in ${y}.`:'';
   let group=null;
   $('list').innerHTML=hit.map(k=>{const b=S.books[k],g=b.series||'Not in a series';let h='';if(s==='series'&&g!==group){group=g;h=`<li class="h">${esc(g)}</li>`}return h+row(k)}).join('')||
    (all.length?'':`<li class="empty">${{want:'<h2>Nothing here yet</h2>Pick something from Ideas, or search for a book you have in mind.',done:'<h2>No finished books yet</h2>Books you mark as finished end up here, with your rating and notes.',idea:'<h2>You’ve been through all the ideas</h2>Search for something new.'}[tab]}</li>`);
@@ -102,7 +126,7 @@ function drawFind(){
   $('mine').hidden=!m.length;$('minel').innerHTML=m.map(k=>row(k,true)).join('');
   $('web').hidden=!found;if(!found)return;
   $('webnote').textContent=found.note;$('more').hidden=!found.more;
-  $('webl').innerHTML=results.map((b,i)=>{const o=owned(b);return`<li class="r" data-i="${i}">${cover(b)}<div><b class="t">${esc(b.title)}</b><br>${by(b)}${b.year?`<p>First published ${b.year}</p>`:''}<div class="acts">${o?`<button data-a="open" data-id="${esc(o)}">On your list: ${LISTS[S.books[o].status]}</button>`:btn('want','Want to read','go')+btn('reading','Reading')+btn('done','Finished')}${buy(b)}</div></div></li>`}).join('');
+  $('webl').innerHTML=results.map((b,i)=>{const o=owned(b);return`<li class="r" data-i="${i}">${cover(b)}<div><button class="t" data-a="peek">${esc(b.title)}</button><br>${by(b)}${b.year?`<p>First published ${b.year}</p>`:''}${rates(b)}<div class="acts">${o?`<button data-a="open" data-id="${esc(o)}">On your list: ${LISTS[S.books[o].status]}</button>`:btn('want','Want to read','go')+btn('reading','Reading')+btn('done','Finished')}</div></div></li>`}).join('');
 }
 
 /* ---- searching Open Library ---- */
@@ -114,7 +138,7 @@ async function search(page=1){
   ctl?.abort();const me=ctl=new AbortController();
   if(page===1)results=[];
   found={note:'Searching…',more:false,page};drawFind();
-  const p=new URLSearchParams({fields:'key,title,author_name,first_publish_year,cover_i,series_name,series_position',limit:20,page});
+  const p=new URLSearchParams({fields:'key,title,author_name,first_publish_year,cover_i,series_name,series_position,ratings_average,ratings_count',limit:20,page});
   if(kind==='all')p.set('q',q);else if(kind==='series')p.set('q','series:'+quote(q.replace(/^the /i,'').replace(/ (saga|series|trilogy|quartet)$/i,'')));else p.set(kind,q);
   const slow=setTimeout(()=>me.abort(),20000);
   try{
@@ -134,8 +158,106 @@ async function search(page=1){
 }
 function fromOL(d){
   const one=v=>Array.isArray(v)?v[0]:v;
-  return cleanBook({title:d.title,author:(Array.isArray(d.author_name)?d.author_name:[]).slice(0,2).join(' and '),series:one(d.series_name),num:one(d.series_position),cover:d.cover_i,year:d.first_publish_year,status:'want'});
+  const ol=String(d.key||'').split('/').pop();
+  rate(ol,d);
+  return cleanBook({ol,title:d.title,author:(Array.isArray(d.author_name)?d.author_name:[]).slice(0,2).join(' and '),series:one(d.series_name),num:one(d.series_position),cover:d.cover_i,year:d.first_publish_year,status:'want'});
 }
+
+/* ---- ratings from Open Library, kept for a week ---- */
+let R={};const RKEY='mybooks-ratings',WEEK=6048e5;
+try{for(const[k,v]of Object.entries(JSON.parse(localStorage.getItem(RKEY))||{}))if(/^OL\d+W$/.test(k)&&v&&Number.isFinite(v.a)&&Number.isFinite(v.c))R[k]={a:v.a,c:v.c,t:+v.t||0}}catch{}
+function rate(ol,d){if(/^OL\d+W$/.test(ol))R[ol]={a:Math.min(5,Math.max(0,+d.ratings_average||0)),c:Math.max(0,Math.round(+d.ratings_count)||0),t:Date.now()}}
+const keepRates=()=>{try{localStorage.setItem(RKEY,JSON.stringify(R))}catch{}};
+async function getJSON(u,ms=20000){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+  try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}
+}
+let rating=false;
+async function freshRates(){
+  if(rating)return;
+  const old=Object.values(S.books).map(b=>b.ol).filter(k=>k&&!(Object.hasOwn(R,k)&&Date.now()-R[k].t<WEEK));
+  if(!old.length)return;
+  rating=true;
+  try{
+    for(let i=0;i<old.length;i+=50){
+      const part=old.slice(i,i+50);
+      const d=await getJSON('https://openlibrary.org/search.json?'+new URLSearchParams({q:`key:(${part.map(k=>`"/works/${k}"`).join(' OR ')})`,fields:'key,ratings_average,ratings_count',limit:100}));
+      for(const k of part)rate(k,{});                       // not returned: no rating
+      for(const x of d.docs||[])rate(String(x.key).split('/').pop(),x);
+      keepRates();if(tab!=='find')draw();
+    }
+  }catch{}                                                  // the tier lists still show; it tries again next time
+  rating=false;
+}
+
+/* ---- details page ---- */
+let view=null,looked=new Map();
+const viewed=()=>view&&(view.id?S.books[view.id]:view.b);
+const money=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+const same=(b,title,by)=>{const t=short(b.title),x=short(title),a=last(b.author);return(x===t||x.startsWith(t+' ')&&/[:(–-]/.test(String(title).slice(b.title.length-2)))&&(!a||norm(by).split(' ').includes(a))};
+function show(v){view=v;drawDetail();if(!$('det').open)$('det').showModal();$('det').scrollTop=0;lookUp(viewed())}
+function drawDetail(){
+  const b=viewed();if(!b){$('det').close();return}
+  const id=view.id,s=b.status,o=online(b),L=looked.get(keyOf(b))||{};
+  const acts=!id?btn('want','Want to read','go')+btn('reading','Reading')+btn('done','Finished'):
+    s==='reading'?btn('done','Finished','go')+btn('want','Back to To read'):s==='done'?btn('reading','Read again'):btn('want','Want to read',s==='idea'?'go':'')+btn('reading','Start reading',s==='want'?'go':'')+btn('done','Finished it');
+  const best=Math.min(...Object.values(b.prices).map(x=>x.p));
+  $('dt').innerHTML=`<div class="top"><div class="bk"><button data-a="shut">Close</button>${id?'<button data-a="edit">Edit</button>':''}</div>
+  <div class="hd">${cover(b,'L')}<div><h2 id="dt-h">${esc(b.title)}</h2>${by(b)}${id?`<p>${LISTS[s]}${s==='done'&&b.done?', '+nice(b.done):''}</p>`:''}</div></div></div>
+  <div class="in"><div class="acts">${s==='want'&&id?acts.replace(/<button class="" data-a="move" data-to="want">.*?<\/button>/,''):acts}</div>
+  ${b.rating||b.notes?`<h3>Your notes</h3>${stars(b.rating)}<p style="white-space:pre-wrap;margin:4px 0">${esc(b.notes)}</p>`:''}
+  <h3>Ratings</h3>
+  ${o?.c?`<div class="o"><div><a target="_blank" rel="noopener" href="https://openlibrary.org/works/${b.ol}">Open Library</a><p>${o.c.toLocaleString('en-GB')} votes</p></div><strong>${o.a.toFixed(1)} / 5</strong></div>`:''}
+  ${(L.apple||[]).filter(x=>x.votes).slice(0,1).map(x=>`<div class="o"><div><a target="_blank" rel="noopener" href="${esc(x.url)}">Apple Books</a><p>${x.votes.toLocaleString('en-GB')} votes in Germany</p></div><strong>${x.stars.toFixed(1)} / 5</strong></div>`).join('')}
+  ${b.lists.map(l=>`<div class="o"><div>${esc(l.list==='mike'?'mike’s tier list':l.list+' tier list')}<p>Tier: ${esc(l.tier)}</p></div>${l.score>0?`<strong>${l.score.toFixed(1)} / 5</strong>`:''}</div>`).join('')}
+  <div class="o"><div><a target="_blank" rel="noopener" href="https://www.goodreads.com/search?q=${find(b)}">Goodreads</a><p>Opens the ratings and reviews there</p></div></div>
+  ${b.lists.length?'<p class="note">Tiers without a printed score are turned into one: the top tier is 5.</p>':''}
+  <h3>Borrow in Berlin</h3>
+  ${L.lib?L.lib.map(x=>`<div class="o"><div><a target="_blank" rel="noopener" href="https://voebb.overdrive.com/media/${x.id}">${esc(x.kind)}, ${esc(x.lang)}</a><p>${esc(x.copies)}</p></div><strong>${x.now?'Available':x.wait?'~'+x.wait+' days':'On loan'}</strong></div>`).join('')||'<p class="note">Not in the library’s Libby e-book collection.</p>':`<p class="note">${L.libFail?'The library’s e-book service didn’t answer.':'Checking the library’s e-books…'}</p>`}
+  <div class="o"><div><a target="_blank" rel="noopener" data-a="voebb" href="https://www.voebb.de/aDISWeb/app?service=direct/0/Home/$DirectLink&amp;sp=SPROD00">Printed book, VÖBB catalogue</a><p>Copies the title, so you can paste it into the search there</p></div></div>
+  <h3>Buy</h3>
+  ${(L.apple||[]).slice(0,3).map(x=>`<div class="o"><div><a target="_blank" rel="noopener" href="${esc(x.url)}">Apple Books e-book</a><p>${esc(x.title)}, price just now</p></div><strong>${esc(x.price)}</strong></div>`).join('')}
+  ${SHOPS.map(x=>{const p=b.prices[x.id];return`<div class="o"><div><a target="_blank" rel="noopener" href="${esc(x.url(b))}">${x.name}</a>${p&&p.p===best&&Object.keys(b.prices).length>1?'<span class="low">Cheapest noted</span>':''}<p>${x.note}${p?'. You noted this on '+nice(day(p.at)):''}</p></div>${id?`<input id="p-${x.id}" data-shop="${x.id}" inputmode="decimal" maxlength="9" placeholder="€" aria-label="Price at ${x.name} in euros" value="${p?p.p.toFixed(2).replace('.',','):''}">`:''}</div>`}).join('')}
+  <p class="note">${id?'These shops don’t share live prices with other apps. Type in the prices you see, with postage, and the cheapest gets marked.':'Add the book to a list to note the prices you see.'} New books in German cost the same in every shop, so comparing helps most for English and used copies.</p></div>`;
+}
+const day=t=>{const d=new Date(t);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const keyOf=b=>norm(b.title)+'|'+norm(b.author);
+const patch=(b,o)=>{const k=keyOf(b);looked.set(k,{...looked.get(k),...o});const v=viewed();if(v&&keyOf(v)===k&&$('det').open&&!document.activeElement?.dataset?.shop)drawDetail()};
+function lookUp(b){
+  const had=looked.get(keyOf(b));
+  if(had&&Date.now()-had.t<6e5&&!had.libFail)return;
+  looked.set(keyOf(b),{t:Date.now()});drawDetail();
+  getJSON('https://thunder.api.overdrive.com/v2/libraries/voebb/media?perPage=24&query='+find(b)).then(d=>{
+    const lib=(d.items||[]).filter(i=>/^\d+$/.test(i.id)&&same(b,i.title,i.firstCreatorName)).map(i=>({id:i.id,kind:str(i.type?.name,30)||'E-book',lang:str(i.languages?.[0]?.name,30).split(';')[0]||'unknown language',code:i.languages?.[0]?.id,
+      now:!!i.isAvailable,wait:Math.max(0,Math.round(+i.estimatedWaitDays)||0),copies:`${+i.ownedCopies||0} ${+i.ownedCopies===1?'copy':'copies'}, ${+i.holdsCount||0} waiting`}));
+    const rank={en:0,de:1,nl:2};lib.sort((x,y)=>(rank[x.code]??9)-(rank[y.code]??9)||y.now-x.now||x.wait-y.wait);
+    patch(b,{lib:lib.slice(0,6)});
+  }).catch(()=>patch(b,{libFail:true}));
+  getJSON('https://itunes.apple.com/search?media=ebook&country=de&limit=15&term='+find(b)).then(d=>{
+    patch(b,{apple:(d.results||[]).filter(i=>same(b,i.trackName,i.artistName)&&/^https:\/\/books\.apple\.com\//.test(i.trackViewUrl)&&Number.isFinite(i.price)).sort((x,y)=>x.price-y.price)
+      .map(i=>({title:str(i.trackName),url:i.trackViewUrl,price:i.currency==='EUR'?money(i.price):str(i.formattedPrice,20),stars:+i.averageUserRating||0,votes:+i.userRatingCount||0}))});
+  }).catch(()=>{});                                         // no price then; the shop links still work
+  if(!b.ol||!online(b)){
+    const p=b.ol?{q:`key:"/works/${b.ol}"`}:{title:b.title,...(b.author&&{author:last(b.author)})};
+    getJSON('https://openlibrary.org/search.json?'+new URLSearchParams({...p,limit:5,fields:'key,title,author_name,cover_i,ratings_average,ratings_count'})).then(d=>{
+      const x=(d.docs||[]).filter(x=>b.ol||same(b,x.title,(x.author_name||[]).join(' '))).sort((x,y)=>(y.ratings_count||0)-(x.ratings_count||0))[0];if(!x)return;
+      const ol=String(x.key).split('/').pop();rate(ol,x);keepRates();
+      const id=Object.keys(S.books).find(k=>keyOf(S.books[k])===keyOf(b)),t=id?S.books[id]:b;
+      if(!t.ol){t.ol=ol;if(!t.cover&&x.cover_i>0)t.cover=x.cover_i;if(id){save();draw()}}
+      patch(b,{});
+    }).catch(()=>{});
+  }
+}
+$('dt').addEventListener('change',e=>{
+  const s=e.target.dataset.shop,b=viewed();if(!s||!view.id)return;
+  let t=e.target.value.replace(/[^\d.,]/g,'');
+  if(/,\d{1,2}$/.test(t))t=t.replace(/\./g,'').replace(',','.');else t=t.replace(/,/g,'');
+  const n=Math.round(+t*100)/100;
+  if(n>0&&n<1e5)b.prices[s]={p:n,at:Date.now()};else delete b.prices[s];
+  save();
+});
+$('dt').addEventListener('focusout',e=>{if(e.target.dataset.shop)setTimeout(()=>{if(view&&!document.activeElement?.dataset?.shop)drawDetail()},150)});   // show what arrived while typing
+$('det').addEventListener('close',()=>{view=null;draw()});
 
 /* ---- changing things ---- */
 let tt;
@@ -148,12 +270,13 @@ function change(id,next,text){
 function move(id,b,to){
   const n={...b,status:to,at:Date.now()};
   if(to==='done'&&!n.done)n.done=today();
-  change(id,n,{want:'Added to Want to read',reading:'Enjoy the book',done:'Finished. Tap the title to rate it'}[to]);
+  change(id,n,{want:'Added to Want to read',reading:'Enjoy the book',done:'Finished. Tap Edit in its details to rate it'}[to]);
+  if(view){view={id};drawDetail()}
 }
-function go(t){tab=t;$('filter').value='';history.replaceState(null,'','#'+HASH[t]);draw();const n=document.querySelector('nav');if(scrollY>n.offsetTop)scrollTo(0,document.querySelector('header').offsetHeight)}
+function go(t){tab=t;$('filter').value='';history.replaceState(null,'','#'+HASH[t]);draw();if(t!=='find')freshRates();const n=document.querySelector('nav');if(scrollY>n.offsetTop)scrollTo(0,document.querySelector('header').offsetHeight)}
 let editing=null;
 function openBook(id){
-  editing=id;const b=id?S.books[id]:{title:$('q').value.trim(),author:'',series:'',num:'',status:'want',rating:0,done:'',notes:'',lists:[]};
+  editing=id;const b=id?S.books[id]:{title:$('q').value.trim(),author:'',series:'',num:'',status:'want',rating:0,done:'',notes:'',lists:[],prices:{}};
   $('dh').textContent=id?'Edit book':'Add a book';$('d-del').hidden=!id;
   $('dl').textContent=b.lists.map(l=>`${l.list}: ${l.tier}`).join(' · ');
   $('d-status').innerHTML=Object.entries(LISTS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
@@ -167,22 +290,26 @@ $('df').addEventListener('submit',e=>{
   if(b.status==='done'&&!b.done&&old?.status!=='done')b.done=today();
   $('dlg').close();
   if(!old){const o=owned(b);if(o){toast('That book is already on your list.');return}}
-  change(editing||idFor(b),b,old?'Saved':'Added to '+LISTS[b.status]);
+  change(editing||idFor(b),b,old?'Saved':'Added to '+LISTS[b.status]);if(view)drawDetail();
 });
 $('d-status').addEventListener('change',e=>{if(e.target.value==='done'&&!$('d-done').value)$('d-done').value=today()});
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]');if(!el)return;
   const id=el.dataset.id||el.closest('[data-id]')?.dataset.id,i=el.closest('[data-i]')?.dataset.i,a=el.dataset.a;
-  if(a==='tab')go(el.dataset.t);
-  else if(a==='move'){if(i!==undefined&&!id){const b=results[i];move(idFor(b),b,el.dataset.to)}else move(id,S.books[id],el.dataset.to)}
-  else if(a==='open')openBook(id);
+  if(a==='shut')$('det').close();
+  else if(a==='edit')openBook(view.id);
+  else if(a==='peek'){const o=owned(results[i]);show(o?{id:o}:{b:results[i]})}
+  else if(a==='voebb')navigator.clipboard?.writeText(viewed().title).catch(()=>{});
+  else if(a==='tab')go(el.dataset.t);
+  else if(a==='move'){if(el.closest('#det')){const b=viewed();move(view.id||idFor(b),b,el.dataset.to)}else if(i!==undefined&&!id){const b=results[i];move(idFor(b),b,el.dataset.to)}else move(id,S.books[id],el.dataset.to)}
+  else if(a==='open')show({id});
   else if(a==='new')openBook(null);
   else if(a==='close')$('dlg').close();
-  else if(a==='del'){$('dlg').close();change(editing,null,'Removed')}
+  else if(a==='del'){$('dlg').close();$('det').close();change(editing,null,'Removed')}
   else if(a==='drop')change(id,null,'Removed from Ideas');
   else if(a==='undo'){$('toast').hidden=true;undo?.()}
   else if(a==='more')search(found.page+1);
-  else if(a==='by'){$('q').value=el.dataset.q;document.forms.sf.kind.value=el.dataset.kind;go('find');search()}
+  else if(a==='by'){$('det').close();$('q').value=el.dataset.q;document.forms.sf.kind.value=el.dataset.kind;go('find');search()}
   else if(a==='export')backup();
   else if(a==='import')$('file').click();
 });
@@ -215,9 +342,15 @@ if(!location.hash&&!ids('want').length)history.replaceState(null,'','#ideas');
 route();
 if(damaged)toast('Your saved lists could not be read. Load your last backup.');
 fetch('starter-books.json').then(r=>r.ok?r.json():Promise.reject()).then(seed=>{   // each starter book is offered once
-  let n=0;const seen=new Set(S.seeds);
+  let n=0;
+  for(const[k,s]of Object.entries(seed)){               // newer facts for books already saved; what you entered stays
+    const b=S.books[k],c=cleanBook(s);if(!b||!c)continue;
+    if(JSON.stringify(b.lists)!==JSON.stringify(c.lists)){b.lists=c.lists;n++}
+    if(!b.ol&&c.ol){b.ol=c.ol;n++}if(!b.cover&&c.cover){b.cover=c.cover;n++}
+  }
+  const seen=new Set(S.seeds);
   for(const[k,b]of Object.entries(seed)){if(seen.has(k))continue;const c=cleanBook(b);if(c&&!Object.hasOwn(S.books,k)&&!owned(c)){S.books[k]=c;n++}S.seeds.push(k)}
   if(n){save();route()}
-}).catch(()=>{});
+}).catch(()=>{}).finally(freshRates);
 navigator.storage?.persist?.();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
