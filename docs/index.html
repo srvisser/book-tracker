@@ -128,6 +128,7 @@ dialog label{display:grid;gap:4px;font-weight:600;font-size:15px}.two{display:gr
 <label>Language of books<select id="lang"></select></label>
 <label class="sw">Show e-books<input type="checkbox" id="ebooks"></label>
 <label class="sw">Show audiobooks<input type="checkbox" id="audio"></label>
+<label id="browserl" hidden>Open links in<select id="browser"></select><small style="font-weight:400">Pick a browser that’s on this phone. The app can’t see which one is your default.</small></label>
 <label>Your Amazon store<select id="store"></select></label>
 <div><b>Backup</b><p class="note" style="margin:2px 0 8px">Your lists are saved on this device only. Save a copy now and then, or to move to another device.</p><div class="acts"><button type="button" data-a="export">Save a copy</button><button type="button" data-a="import">Load a copy</button><input id="file" type="file" accept=".json,application/json" hidden></div></div>
 <button class="go">Done</button><p class="note" id="ver" style="margin:0;text-align:center"></p></form></dialog>
@@ -139,4 +140,4 @@ dialog label{display:grid;gap:4px;font-weight:600;font-size:15px}.two{display:gr
 <label>Finished on<input id="d-done" type="date"></label><label>Notes<textarea id="d-notes" rows="3" maxlength="4000"></textarea></label>
 <div class="acts"><button class="go" value="save">Save</button><button type="button" data-a="close">Cancel</button><button type="button" data-a="del" id="d-del">Remove</button></div></form></dialog>
 <div id="toast" role="status" hidden><span></span><button data-a="undo">Undo</button></div>
-<script src="app.js?v=8"></script></body></html>
+<script src="app.js?v=9"></script></body></html>

@@ -1,5 +1,5 @@
 // Newest version when online, the last one seen when offline. Covers are kept on the phone.
-const C='mybooks-8',COVERS='covers-1',FILES=['./','app.js?v=8','starter-books.json','suggestions.json','manifest.webmanifest','icon-192.png'];
+const C='mybooks-9',COVERS='covers-1',FILES=['./','app.js?v=9','starter-books.json','suggestions.json','manifest.webmanifest','icon-192.png'];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'no-cache'})))))});
 addEventListener('activate',e=>e.waitUntil((async()=>{
   for(const n of await caches.keys())if(n.startsWith('mybooks-')&&n!==C)await caches.delete(n);

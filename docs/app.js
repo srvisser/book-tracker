@@ -20,11 +20,15 @@ const LOOKS={                             // name, status bar colour, then heade
 function dress(){
   document.documentElement.dataset.look=S.look;document.querySelector('meta[name=theme-color]').content=LOOKS[S.look][1];
   $('looks').innerHTML=Object.entries(LOOKS).map(([k,[n,,h,t,p]])=>`<button type="button" data-a="look" data-l="${k}" aria-pressed="${k===S.look}"><i><span style="background:${h}"></span><span style="background:${t}"></span><span style="background:${p}"></span></i>${n}</button>`).join('');
-  $('store').value=S.store;$('ebooks').checked=S.ebooks;$('audio').checked=S.audio;$('lang').value=S.lang;$('langs').innerHTML=langs();
+  $('store').value=S.store;$('ebooks').checked=S.ebooks;$('audio').checked=S.audio;$('lang').value=S.lang;$('browser').value=S.browser;$('langs').innerHTML=langs();
 }
 const LANGS={en:['English','eng'],de:['German','ger'],nl:['Dutch','dut'],all:['All','']};
 const langs=()=>Object.entries(LANGS).map(([k,[n]])=>`<button type="button" class="tog" data-a="lang" data-l="${k}" aria-pressed="${k===S.lang}">${n}</button>`).join('');
 const inLang=k=>S.lang==='all'||S.lang===k;
+/* From the iPhone Home Screen, iOS opens outside links in a window inside the app. A web app can't ask for "the default browser",
+   only for one by name, through the address forms below. Apple doesn't document x-safari-; it needs iOS 17. */
+const BROWSERS={chrome:['Chrome',u=>u.replace(/^https:/,'googlechromes:')],safari:['Safari',u=>'x-safari-'+u],
+  firefox:['Firefox',u=>'firefox://open-url?url='+encodeURIComponent(u)],edge:['Edge',u=>'microsoft-edge-'+u],app:['Inside this app',null]};
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 
 const pool=new Map();                      // cover address -> the picture already loaded
@@ -34,7 +38,7 @@ new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)if(n.query
 }}).observe(document.body,{childList:true,subtree:true});
 
 /* ---- saved state ---- */
-let S={v:1,store:'amazon.de',look:'shop',ebooks:false,audio:false,lang:'en',seeds:[],hidden:[],books:{}},undo=null,canSave=true;
+let S={v:1,store:'amazon.de',look:'shop',ebooks:false,audio:false,lang:'en',browser:'chrome',seeds:[],hidden:[],books:{}},undo=null,canSave=true;
 const str=(v,n=200)=>typeof v==='string'||typeof v==='number'?String(v).trim().slice(0,n):'';
 function cleanBook(b){
   if(!b||typeof b!=='object'||!str(b.title))return null;
@@ -54,7 +58,7 @@ function clean(d){
   if(!d||typeof d!=='object'||!d.books||typeof d.books!=='object')return null;
   const books={};
   for(const[k,b]of Object.entries(d.books)){const c=cleanBook(b);if(c&&k!=='__proto__')books[k]=c}
-  return{v:1,store:STORES.includes(d.store)?d.store:'amazon.de',look:Object.hasOwn(LOOKS,d.look)?d.look:'shop',ebooks:d.ebooks===true,audio:d.audio===true,lang:Object.hasOwn(LANGS,d.lang)?d.lang:'en',seeds:Array.isArray(d.seeds)?d.seeds.map(String):[],hidden:Array.isArray(d.hidden)?d.hidden.map(String).slice(0,2000):[],books};
+  return{v:1,store:STORES.includes(d.store)?d.store:'amazon.de',look:Object.hasOwn(LOOKS,d.look)?d.look:'shop',ebooks:d.ebooks===true,audio:d.audio===true,lang:Object.hasOwn(LANGS,d.lang)?d.lang:'en',browser:Object.hasOwn(BROWSERS,d.browser)?d.browser:'chrome',seeds:Array.isArray(d.seeds)?d.seeds.map(String):[],hidden:Array.isArray(d.hidden)?d.hidden.map(String).slice(0,2000):[],books};
 }
 let damaged=false;
 function load(){
@@ -469,6 +473,16 @@ function setLang(k){
 $('lang').innerHTML=Object.entries(LANGS).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join('');
 $('lang').addEventListener('change',e=>setLang(e.target.value));
 for(const k of['ebooks','audio'])$(k).addEventListener('change',e=>{S[k]=e.target.checked;save()});
+$('browser').innerHTML=Object.entries(BROWSERS).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join('');
+$('browser').addEventListener('change',e=>{S.browser=e.target.value;save()});
+$('browserl').hidden=navigator.standalone!==true;
+document.addEventListener('click',e=>{
+  const l=e.target.closest?.('a[target=_blank]'),to=BROWSERS[S.browser][1];
+  if(!l||!to||navigator.standalone!==true||!l.href.startsWith('https://'))return;
+  if(S.browser==='safari'&&+(navigator.userAgent.match(/OS (\d+)_/)||[0,99])[1]<17)return;
+  e.preventDefault();const go=()=>{location.href=to(l.href)};
+  if(l.dataset.a==='voebb')setTimeout(go,250);else go();       // the title is copied first
+});
 $('store').addEventListener('change',e=>{S.store=e.target.value;save();draw()});
 async function backup(){
   const f=new File([JSON.stringify(S,null,1)],`my-books-${today()}.json`,{type:'application/json'});
