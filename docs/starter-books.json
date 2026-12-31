@@ -1,0 +1,2921 @@
+{
+ "hyperion-simmons": {
+  "title": "Hyperion",
+  "author": "Dan Simmons",
+  "series": "Hyperion Cantos",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "S+",
+    "score": 5
+   }
+  ]
+ },
+ "the-sparrow-russell": {
+  "title": "The Sparrow",
+  "author": "Mary Doria Russell",
+  "series": "The Sparrow",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "S",
+    "score": 4.85
+   },
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   }
+  ]
+ },
+ "contact-sagan": {
+  "title": "Contact",
+  "author": "Carl Sagan",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "S",
+    "score": 4.85
+   }
+  ]
+ },
+ "the-library-at-mount-char-hawkins": {
+  "title": "The Library at Mount Char",
+  "author": "Scott Hawkins",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "S",
+    "score": 4.85
+   }
+  ]
+ },
+ "the-city-the-city-mi-ville": {
+  "title": "The City & the City",
+  "author": "China Miéville",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "S",
+    "score": 4.85
+   }
+  ]
+ },
+ "embassytown-mi-ville": {
+  "title": "Embassytown",
+  "author": "China Miéville",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "S",
+    "score": 4.85
+   }
+  ]
+ },
+ "eon-bear": {
+  "title": "Eon",
+  "author": "Greg Bear",
+  "series": "The Way",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "S",
+    "score": 4.85
+   }
+  ]
+ },
+ "we-are-legion-we-are-bob-taylor": {
+  "title": "We Are Legion (We Are Bob)",
+  "author": "Dennis E. Taylor",
+  "series": "Bobiverse",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "Almost S",
+    "score": 4.8
+   },
+   {
+    "list": "Leaf",
+    "tier": "A",
+    "score": 4
+   }
+  ]
+ },
+ "the-three-body-problem-cixin": {
+  "title": "The Three-Body Problem",
+  "author": "Liu Cixin",
+  "series": "Remembrance of Earth's Past",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "Almost S",
+    "score": 4.8
+   }
+  ]
+ },
+ "leviathan-wakes-corey": {
+  "title": "Leviathan Wakes",
+  "author": "James S. A. Corey",
+  "series": "The Expanse",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "Almost S",
+    "score": 4.8
+   }
+  ]
+ },
+ "children-of-time-tchaikovsky": {
+  "title": "Children of Time",
+  "author": "Adrian Tchaikovsky",
+  "series": "Children of Time",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "Almost S",
+    "score": 4.8
+   }
+  ]
+ },
+ "piranesi-clarke": {
+  "title": "Piranesi",
+  "author": "Susanna Clarke",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "Almost S",
+    "score": 4.8
+   },
+   {
+    "list": "Top Bins",
+    "tier": "Not for them",
+    "score": 1
+   }
+  ]
+ },
+ "red-rising-brown": {
+  "title": "Red Rising",
+  "author": "Pierce Brown",
+  "series": "Red Rising Saga",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "Almost S",
+    "score": 4.8
+   },
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   },
+   {
+    "list": "mike",
+    "tier": "A",
+    "score": 4.4
+   },
+   {
+    "list": "Top Bins",
+    "tier": "Outstanding",
+    "score": 4.6
+   }
+  ]
+ },
+ "foundation-asimov": {
+  "title": "Foundation",
+  "author": "Isaac Asimov",
+  "series": "Foundation",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "S without sequels",
+    "score": 4.8
+   },
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "dune-herbert": {
+  "title": "Dune",
+  "author": "Frank Herbert",
+  "series": "Dune",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "S without sequels",
+    "score": 4.8
+   },
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   },
+   {
+    "list": "mike",
+    "tier": "A",
+    "score": 4.4
+   }
+  ]
+ },
+ "stranger-in-a-strange-land-heinlein": {
+  "title": "Stranger in a Strange Land",
+  "author": "Robert A. Heinlein",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A+",
+    "score": 4.7
+   }
+  ]
+ },
+ "house-of-suns-reynolds": {
+  "title": "House of Suns",
+  "author": "Alastair Reynolds",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A+",
+    "score": 4.7
+   }
+  ]
+ },
+ "sea-of-rust-cargill": {
+  "title": "Sea of Rust",
+  "author": "C. Robert Cargill",
+  "series": "Sea of Rust",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A+",
+    "score": 4.7
+   }
+  ]
+ },
+ "the-vanished-birds-jimenez": {
+  "title": "The Vanished Birds",
+  "author": "Simon Jimenez",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A+",
+    "score": 4.7
+   }
+  ]
+ },
+ "darwin-s-radio-bear": {
+  "title": "Darwin's Radio",
+  "author": "Greg Bear",
+  "series": "Darwin's Radio",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A+",
+    "score": 4.7
+   }
+  ]
+ },
+ "project-hail-mary-weir": {
+  "title": "Project Hail Mary",
+  "author": "Andy Weir",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A+",
+    "score": 4.7
+   },
+   {
+    "list": "mike",
+    "tier": "S",
+    "score": 5
+   }
+  ]
+ },
+ "snow-crash-stephenson": {
+  "title": "Snow Crash",
+  "author": "Neal Stephenson",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A+",
+    "score": 4.7
+   }
+  ]
+ },
+ "all-systems-red-wells": {
+  "title": "All Systems Red",
+  "author": "Martha Wells",
+  "series": "The Murderbot Diaries",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A+",
+    "score": 4.7
+   },
+   {
+    "list": "Leaf",
+    "tier": "A",
+    "score": 4
+   },
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "1984-orwell": {
+  "title": "1984",
+  "author": "George Orwell",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A+",
+    "score": 4.7
+   },
+   {
+    "list": "Leaf",
+    "tier": "A",
+    "score": 4
+   }
+  ]
+ },
+ "carrion-comfort-simmons": {
+  "title": "Carrion Comfort",
+  "author": "Dan Simmons",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A+",
+    "score": 4.7
+   }
+  ]
+ },
+ "childhood-s-end-clarke": {
+  "title": "Childhood's End",
+  "author": "Arthur C. Clarke",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A",
+    "score": 4.5
+   }
+  ]
+ },
+ "revelation-space-reynolds": {
+  "title": "Revelation Space",
+  "author": "Alastair Reynolds",
+  "series": "Revelation Space",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A",
+    "score": 4.5
+   }
+  ]
+ },
+ "rendezvous-with-rama-clarke": {
+  "title": "Rendezvous with Rama",
+  "author": "Arthur C. Clarke",
+  "series": "Rama",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A",
+    "score": 4.5
+   }
+  ]
+ },
+ "red-mars-robinson": {
+  "title": "Red Mars",
+  "author": "Kim Stanley Robinson",
+  "series": "Mars Trilogy",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A",
+    "score": 4.5
+   }
+  ]
+ },
+ "spin-wilson": {
+  "title": "Spin",
+  "author": "Robert Charles Wilson",
+  "series": "Spin",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A",
+    "score": 4.5
+   }
+  ]
+ },
+ "the-left-hand-of-darkness-guin": {
+  "title": "The Left Hand of Darkness",
+  "author": "Ursula K. Le Guin",
+  "series": "Hainish Cycle",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A",
+    "score": 4.5
+   }
+  ]
+ },
+ "a-fire-upon-the-deep-vinge": {
+  "title": "A Fire Upon the Deep",
+  "author": "Vernor Vinge",
+  "series": "Zones of Thought",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A",
+    "score": 4.5
+   }
+  ]
+ },
+ "the-forge-of-god-bear": {
+  "title": "The Forge of God",
+  "author": "Greg Bear",
+  "series": "Forge of God",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A",
+    "score": 4.5
+   }
+  ]
+ },
+ "a-canticle-for-leibowitz-jr": {
+  "title": "A Canticle for Leibowitz",
+  "author": "Walter M. Miller Jr.",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A",
+    "score": 4.5
+   }
+  ]
+ },
+ "consider-phlebas-banks": {
+  "title": "Consider Phlebas",
+  "author": "Iain M. Banks",
+  "series": "Culture",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A",
+    "score": 4.5
+   }
+  ]
+ },
+ "the-windup-girl-bacigalupi": {
+  "title": "The Windup Girl",
+  "author": "Paolo Bacigalupi",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A",
+    "score": 4.5
+   }
+  ]
+ },
+ "the-forever-war-haldeman": {
+  "title": "The Forever War",
+  "author": "Joe Haldeman",
+  "series": "The Forever War",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A-",
+    "score": 4.25
+   }
+  ]
+ },
+ "the-gone-world-sweterlitsch": {
+  "title": "The Gone World",
+  "author": "Tom Sweterlitsch",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A-",
+    "score": 4.25
+   }
+  ]
+ },
+ "sundiver-brin": {
+  "title": "Sundiver",
+  "author": "David Brin",
+  "series": "Uplift Saga",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A-",
+    "score": 4.25
+   }
+  ]
+ },
+ "the-lathe-of-heaven-guin": {
+  "title": "The Lathe of Heaven",
+  "author": "Ursula K. Le Guin",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A-",
+    "score": 4.25
+   }
+  ]
+ },
+ "station-eleven-mandel": {
+  "title": "Station Eleven",
+  "author": "Emily St. John Mandel",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A-",
+    "score": 4.25
+   }
+  ]
+ },
+ "seveneves-stephenson": {
+  "title": "Seveneves",
+  "author": "Neal Stephenson",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A-",
+    "score": 4.25
+   }
+  ]
+ },
+ "aurora-robinson": {
+  "title": "Aurora",
+  "author": "Kim Stanley Robinson",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A-",
+    "score": 4.25
+   }
+  ]
+ },
+ "pushing-ice-reynolds": {
+  "title": "Pushing Ice",
+  "author": "Alastair Reynolds",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A-",
+    "score": 4.25
+   }
+  ]
+ },
+ "the-sirens-of-titan-vonnegut": {
+  "title": "The Sirens of Titan",
+  "author": "Kurt Vonnegut",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A-",
+    "score": 4.25
+   }
+  ]
+ },
+ "a-memory-called-empire-martine": {
+  "title": "A Memory Called Empire",
+  "author": "Arkady Martine",
+  "series": "Teixcalaan",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A-",
+    "score": 4.25
+   }
+  ]
+ },
+ "dawn-butler": {
+  "title": "Dawn",
+  "author": "Octavia E. Butler",
+  "series": "Xenogenesis",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A-",
+    "score": 4.25
+   }
+  ]
+ },
+ "animal-farm-orwell": {
+  "title": "Animal Farm",
+  "author": "George Orwell",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "A-",
+    "score": 4.25
+   }
+  ]
+ },
+ "ender-s-game-card": {
+  "title": "Ender's Game",
+  "author": "Orson Scott Card",
+  "series": "Ender's Saga",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B+",
+    "score": 4.1
+   }
+  ]
+ },
+ "not-alone-falconer": {
+  "title": "Not Alone",
+  "author": "Craig A. Falconer",
+  "series": "Not Alone",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B+",
+    "score": 4.1
+   }
+  ]
+ },
+ "the-long-way-to-a-small-angry-planet-chambers": {
+  "title": "The Long Way to a Small, Angry Planet",
+  "author": "Becky Chambers",
+  "series": "Wayfarers",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B+",
+    "score": 4.1
+   }
+  ]
+ },
+ "wool-howey": {
+  "title": "Wool",
+  "author": "Hugh Howey",
+  "series": "Silo",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B+",
+    "score": 4.1
+   },
+   {
+    "list": "mike",
+    "tier": "A",
+    "score": 4.4
+   },
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "the-7-deaths-of-evelyn-hardcastle-turton": {
+  "title": "The 7½ Deaths of Evelyn Hardcastle",
+  "author": "Stuart Turton",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B+",
+    "score": 4.1
+   }
+  ]
+ },
+ "ilium-simmons": {
+  "title": "Ilium",
+  "author": "Dan Simmons",
+  "series": "Ilium",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B+",
+    "score": 4.1
+   }
+  ]
+ },
+ "the-rise-and-fall-of-d-o-d-o-galland": {
+  "title": "The Rise and Fall of D.O.D.O.",
+  "author": "Neal Stephenson and Nicole Galland",
+  "series": "D.O.D.O.",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B+",
+    "score": 4.1
+   }
+  ]
+ },
+ "klara-and-the-sun-ishiguro": {
+  "title": "Klara and the Sun",
+  "author": "Kazuo Ishiguro",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B+",
+    "score": 4.1
+   }
+  ]
+ },
+ "the-martian-weir": {
+  "title": "The Martian",
+  "author": "Andy Weir",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B+",
+    "score": 4.1
+   },
+   {
+    "list": "mike",
+    "tier": "S",
+    "score": 5
+   },
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "the-shining-girls-beukes": {
+  "title": "The Shining Girls",
+  "author": "Lauren Beukes",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B+",
+    "score": 4.1
+   }
+  ]
+ },
+ "dirk-gently-s-holistic-detective-agency-adams": {
+  "title": "Dirk Gently's Holistic Detective Agency",
+  "author": "Douglas Adams",
+  "series": "Dirk Gently",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B+",
+    "score": 4.1
+   }
+  ]
+ },
+ "blindness-saramago": {
+  "title": "Blindness",
+  "author": "José Saramago",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B+",
+    "score": 4.1
+   }
+  ]
+ },
+ "dragon-s-egg-forward": {
+  "title": "Dragon's Egg",
+  "author": "Robert L. Forward",
+  "series": "Cheela",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B",
+    "score": 3.9
+   }
+  ]
+ },
+ "replay-grimwood": {
+  "title": "Replay",
+  "author": "Ken Grimwood",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B",
+    "score": 3.9
+   }
+  ]
+ },
+ "firestarter-king": {
+  "title": "Firestarter",
+  "author": "Stephen King",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B",
+    "score": 3.9
+   }
+  ]
+ },
+ "ready-player-one-cline": {
+  "title": "Ready Player One",
+  "author": "Ernest Cline",
+  "series": "Ready Player One",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B",
+    "score": 3.9
+   },
+   {
+    "list": "mike",
+    "tier": "S",
+    "score": 5
+   }
+  ]
+ },
+ "recursion-crouch": {
+  "title": "Recursion",
+  "author": "Blake Crouch",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B",
+    "score": 3.9
+   },
+   {
+    "list": "mike",
+    "tier": "A",
+    "score": 4.4
+   },
+   {
+    "list": "Top Bins",
+    "tier": "Top Bins",
+    "score": 5
+   }
+  ]
+ },
+ "dark-matter-crouch": {
+  "title": "Dark Matter",
+  "author": "Blake Crouch",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B",
+    "score": 3.9
+   },
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   },
+   {
+    "list": "mike",
+    "tier": "S",
+    "score": 5
+   },
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "the-punch-escrow-klein": {
+  "title": "The Punch Escrow",
+  "author": "Tal M. Klein",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B",
+    "score": 3.9
+   }
+  ]
+ },
+ "world-engines-creator-baxter": {
+  "title": "World Engines: Creator",
+  "author": "Stephen Baxter",
+  "series": "World Engines",
+  "num": "2",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B",
+    "score": 3.9
+   }
+  ]
+ },
+ "tau-zero-anderson": {
+  "title": "Tau Zero",
+  "author": "Poul Anderson",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B",
+    "score": 3.9
+   }
+  ]
+ },
+ "infinite-robinson": {
+  "title": "Infinite",
+  "author": "Jeremy Robinson",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B",
+    "score": 3.9
+   }
+  ]
+ },
+ "the-hitchhiker-s-guide-to-the-galaxy-adams": {
+  "title": "The Hitchhiker's Guide to the Galaxy",
+  "author": "Douglas Adams",
+  "series": "The Hitchhiker's Guide to the Galaxy",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B",
+    "score": 3.9
+   },
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "brilliance-sakey": {
+  "title": "Brilliance",
+  "author": "Marcus Sakey",
+  "series": "Brilliance Saga",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B-",
+    "score": 3.6
+   }
+  ]
+ },
+ "the-fold-clines": {
+  "title": "The Fold",
+  "author": "Peter Clines",
+  "series": "Threshold",
+  "num": "2",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B-",
+    "score": 3.6
+   }
+  ]
+ },
+ "under-the-dome-king": {
+  "title": "Under the Dome",
+  "author": "Stephen King",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B-",
+    "score": 3.6
+   }
+  ]
+ },
+ "armada-cline": {
+  "title": "Armada",
+  "author": "Ernest Cline",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "B-",
+    "score": 3.6
+   }
+  ]
+ },
+ "permutation-city-egan": {
+  "title": "Permutation City",
+  "author": "Greg Egan",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "Not for them",
+    "score": 2.5
+   }
+  ]
+ },
+ "neuromancer-gibson": {
+  "title": "Neuromancer",
+  "author": "William Gibson",
+  "series": "Sprawl",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "Not for them",
+    "score": 2.5
+   }
+  ]
+ },
+ "blindsight-watts": {
+  "title": "Blindsight",
+  "author": "Peter Watts",
+  "series": "Firefall",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "r/scifi",
+    "tier": "Not for them",
+    "score": 2.5
+   }
+  ]
+ },
+ "the-butcher-s-masquerade-dinniman": {
+  "title": "The Butcher's Masquerade",
+  "author": "Matt Dinniman",
+  "series": "Dungeon Crawler Carl",
+  "num": "5",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   }
+  ]
+ },
+ "light-bringer-brown": {
+  "title": "Light Bringer",
+  "author": "Pierce Brown",
+  "series": "Red Rising Saga",
+  "num": "6",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   },
+   {
+    "list": "mike",
+    "tier": "A",
+    "score": 4.4
+   },
+   {
+    "list": "Top Bins",
+    "tier": "Top Bins",
+    "score": 5
+   }
+  ]
+ },
+ "morning-star-brown": {
+  "title": "Morning Star",
+  "author": "Pierce Brown",
+  "series": "Red Rising Saga",
+  "num": "3",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   },
+   {
+    "list": "mike",
+    "tier": "A",
+    "score": 4.4
+   },
+   {
+    "list": "Top Bins",
+    "tier": "Top Bins",
+    "score": 5
+   }
+  ]
+ },
+ "the-hobbit-tolkien": {
+  "title": "The Hobbit",
+  "author": "J. R. R. Tolkien",
+  "series": "Middle-earth",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   },
+   {
+    "list": "Top Bins",
+    "tier": "Reread",
+    "score": 4.5
+   }
+  ]
+ },
+ "columbus-day-alanson": {
+  "title": "Columbus Day",
+  "author": "Craig Alanson",
+  "series": "Expeditionary Force",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   }
+  ]
+ },
+ "this-inevitable-ruin-dinniman": {
+  "title": "This Inevitable Ruin",
+  "author": "Matt Dinniman",
+  "series": "Dungeon Crawler Carl",
+  "num": "7",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   }
+  ]
+ },
+ "golden-son-brown": {
+  "title": "Golden Son",
+  "author": "Pierce Brown",
+  "series": "Red Rising Saga",
+  "num": "2",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   },
+   {
+    "list": "mike",
+    "tier": "S",
+    "score": 5
+   },
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "dark-age-brown": {
+  "title": "Dark Age",
+  "author": "Pierce Brown",
+  "series": "Red Rising Saga",
+  "num": "5",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   },
+   {
+    "list": "mike",
+    "tier": "S",
+    "score": 5
+   },
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "because-i-killed-him-birde": {
+  "title": "Because I Killed Him",
+  "author": "Edith Birde",
+  "series": "The Nine Gentlemen",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   }
+  ]
+ },
+ "the-gate-of-the-feral-gods-dinniman": {
+  "title": "The Gate of the Feral Gods",
+  "author": "Matt Dinniman",
+  "series": "Dungeon Crawler Carl",
+  "num": "4",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   }
+  ]
+ },
+ "the-dungeon-anarchist-s-cookbook-dinniman": {
+  "title": "The Dungeon Anarchist's Cookbook",
+  "author": "Matt Dinniman",
+  "series": "Dungeon Crawler Carl",
+  "num": "3",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   }
+  ]
+ },
+ "the-eye-of-the-bedlam-bride-dinniman": {
+  "title": "The Eye of the Bedlam Bride",
+  "author": "Matt Dinniman",
+  "series": "Dungeon Crawler Carl",
+  "num": "6",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   }
+  ]
+ },
+ "a-parade-of-horribles-dinniman": {
+  "title": "A Parade of Horribles",
+  "author": "Matt Dinniman",
+  "series": "Dungeon Crawler Carl",
+  "num": "8",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   }
+  ]
+ },
+ "carl-s-doomsday-scenario-dinniman": {
+  "title": "Carl's Doomsday Scenario",
+  "author": "Matt Dinniman",
+  "series": "Dungeon Crawler Carl",
+  "num": "2",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   }
+  ]
+ },
+ "dungeon-crawler-carl-dinniman": {
+  "title": "Dungeon Crawler Carl",
+  "author": "Matt Dinniman",
+  "series": "Dungeon Crawler Carl",
+  "num": "1",
+  "status": "reading",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   },
+   {
+    "list": "mike",
+    "tier": "B",
+    "score": 3.6
+   }
+  ]
+ },
+ "royal-assassin-hobb": {
+  "title": "Royal Assassin",
+  "author": "Robin Hobb",
+  "series": "Farseer Trilogy",
+  "num": "2",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   }
+  ]
+ },
+ "the-infinite-extent-taylor": {
+  "title": "The Infinite Extent",
+  "author": "Dennis E. Taylor",
+  "series": "Bobiverse",
+  "num": "6",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   }
+  ]
+ },
+ "all-these-worlds-taylor": {
+  "title": "All These Worlds",
+  "author": "Dennis E. Taylor",
+  "series": "Bobiverse",
+  "num": "3",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   }
+  ]
+ },
+ "for-we-are-many-taylor": {
+  "title": "For We Are Many",
+  "author": "Dennis E. Taylor",
+  "series": "Bobiverse",
+  "num": "2",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "S",
+    "score": 5
+   }
+  ]
+ },
+ "agnes-aubert-s-mystical-cat-shelter-fawcett": {
+  "title": "Agnes Aubert's Mystical Cat Shelter",
+  "author": "Heather Fawcett",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "A",
+    "score": 4
+   }
+  ]
+ },
+ "starter-villain-scalzi": {
+  "title": "Starter Villain",
+  "author": "John Scalzi",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "A",
+    "score": 4
+   }
+  ]
+ },
+ "assassin-s-apprentice-hobb": {
+  "title": "Assassin's Apprentice",
+  "author": "Robin Hobb",
+  "series": "Farseer Trilogy",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "A",
+    "score": 4
+   }
+  ]
+ },
+ "we-ll-prescribe-you-a-cat-ishida": {
+  "title": "We'll Prescribe You a Cat",
+  "author": "Syou Ishida",
+  "series": "We'll Prescribe You a Cat",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "A",
+    "score": 4
+   }
+  ]
+ },
+ "not-till-we-are-lost-taylor": {
+  "title": "Not Till We Are Lost",
+  "author": "Dennis E. Taylor",
+  "series": "Bobiverse",
+  "num": "5",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "A",
+    "score": 4
+   }
+  ]
+ },
+ "kings-of-the-wyld-eames": {
+  "title": "Kings of the Wyld",
+  "author": "Nicholas Eames",
+  "series": "The Band",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "A",
+    "score": 4
+   }
+  ]
+ },
+ "the-devils-abercrombie": {
+  "title": "The Devils",
+  "author": "Joe Abercrombie",
+  "series": "The Devils",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "A",
+    "score": 4
+   }
+  ]
+ },
+ "the-sword-of-kaigen-wang": {
+  "title": "The Sword of Kaigen",
+  "author": "M. L. Wang",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "A",
+    "score": 4
+   }
+  ]
+ },
+ "the-blacktongue-thief-buehlman": {
+  "title": "The Blacktongue Thief",
+  "author": "Christopher Buehlman",
+  "series": "Blacktongue",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "A",
+    "score": 4
+   }
+  ]
+ },
+ "between-two-fires-buehlman": {
+  "title": "Between Two Fires",
+  "author": "Christopher Buehlman",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "A",
+    "score": 4
+   }
+  ]
+ },
+ "iron-gold-brown": {
+  "title": "Iron Gold",
+  "author": "Pierce Brown",
+  "series": "Red Rising Saga",
+  "num": "4",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "A",
+    "score": 4
+   },
+   {
+    "list": "mike",
+    "tier": "A",
+    "score": 4.4
+   },
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "redshirts-scalzi": {
+  "title": "Redshirts",
+  "author": "John Scalzi",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "A",
+    "score": 4
+   }
+  ]
+ },
+ "heaven-s-river-taylor": {
+  "title": "Heaven's River",
+  "author": "Dennis E. Taylor",
+  "series": "Bobiverse",
+  "num": "4",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "A",
+    "score": 4
+   }
+  ]
+ },
+ "ender-in-exile-card": {
+  "title": "Ender in Exile",
+  "author": "Orson Scott Card",
+  "series": "Ender's Saga",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "B",
+    "score": 3
+   }
+  ]
+ },
+ "dracula-stoker": {
+  "title": "Dracula",
+  "author": "Bram Stoker",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "B",
+    "score": 3
+   }
+  ]
+ },
+ "exhalation-chiang": {
+  "title": "Exhalation",
+  "author": "Ted Chiang",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "B",
+    "score": 3
+   }
+  ]
+ },
+ "if-cats-disappeared-from-the-world-kawamura": {
+  "title": "If Cats Disappeared from the World",
+  "author": "Genki Kawamura",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "B",
+    "score": 3
+   }
+  ]
+ },
+ "madhouse-at-the-end-of-the-earth-sancton": {
+  "title": "Madhouse at the End of the Earth",
+  "author": "Julian Sancton",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "B",
+    "score": 3
+   }
+  ]
+ },
+ "american-gods-gaiman": {
+  "title": "American Gods",
+  "author": "Neil Gaiman",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "C",
+    "score": 2
+   }
+  ]
+ },
+ "exoplanet-percy": {
+  "title": "Exoplanet",
+  "author": "Benjamin Percy",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Leaf",
+    "tier": "D",
+    "score": 1
+   }
+  ]
+ },
+ "a-knight-of-the-seven-kingdoms-martin": {
+  "title": "A Knight of the Seven Kingdoms",
+  "author": "George R. R. Martin",
+  "series": "Tales of Dunk and Egg",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "mike",
+    "tier": "S",
+    "score": 5
+   }
+  ]
+ },
+ "dune-messiah-herbert": {
+  "title": "Dune Messiah",
+  "author": "Frank Herbert",
+  "series": "Dune",
+  "num": "2",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "mike",
+    "tier": "A",
+    "score": 4.4
+   }
+  ]
+ },
+ "ready-player-two-cline": {
+  "title": "Ready Player Two",
+  "author": "Ernest Cline",
+  "series": "Ready Player One",
+  "num": "2",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "mike",
+    "tier": "A",
+    "score": 4.4
+   }
+  ]
+ },
+ "shift-howey": {
+  "title": "Shift",
+  "author": "Hugh Howey",
+  "series": "Silo",
+  "num": "2",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "mike",
+    "tier": "A",
+    "score": 4.4
+   },
+   {
+    "list": "Top Bins",
+    "tier": "Outstanding",
+    "score": 4.6
+   }
+  ]
+ },
+ "children-of-dune-herbert": {
+  "title": "Children of Dune",
+  "author": "Frank Herbert",
+  "series": "Dune",
+  "num": "3",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "mike",
+    "tier": "A",
+    "score": 4.4
+   },
+   {
+    "list": "Top Bins",
+    "tier": "Outstanding",
+    "score": 4.6
+   }
+  ]
+ },
+ "dust-howey": {
+  "title": "Dust",
+  "author": "Hugh Howey",
+  "series": "Silo",
+  "num": "3",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "mike",
+    "tier": "A",
+    "score": 4.4
+   },
+   {
+    "list": "Top Bins",
+    "tier": "Meh",
+    "score": 2
+   }
+  ]
+ },
+ "upgrade-crouch": {
+  "title": "Upgrade",
+  "author": "Blake Crouch",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "mike",
+    "tier": "B",
+    "score": 3.6
+   }
+  ]
+ },
+ "the-iliad-homer": {
+  "title": "The Iliad",
+  "author": "Homer",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "mike",
+    "tier": "B",
+    "score": 3.6
+   }
+  ]
+ },
+ "god-emperor-of-dune-herbert": {
+  "title": "God Emperor of Dune",
+  "author": "Frank Herbert",
+  "series": "Dune",
+  "num": "4",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "mike",
+    "tier": "B",
+    "score": 3.6
+   }
+  ]
+ },
+ "the-odyssey-homer": {
+  "title": "The Odyssey",
+  "author": "Homer",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "mike",
+    "tier": "B",
+    "score": 3.6
+   }
+  ]
+ },
+ "extremely-loud-and-incredibly-close-foer": {
+  "title": "Extremely Loud and Incredibly Close",
+  "author": "Jonathan Safran Foer",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "mike",
+    "tier": "B",
+    "score": 3.6
+   }
+  ]
+ },
+ "player-piano-vonnegut": {
+  "title": "Player Piano",
+  "author": "Kurt Vonnegut",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "mike",
+    "tier": "B",
+    "score": 3.6
+   }
+  ]
+ },
+ "the-road-mccarthy": {
+  "title": "The Road",
+  "author": "Cormac McCarthy",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "mike",
+    "tier": "B",
+    "score": 3.6
+   },
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "artemis-weir": {
+  "title": "Artemis",
+  "author": "Andy Weir",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "mike",
+    "tier": "B",
+    "score": 3.6
+   }
+  ]
+ },
+ "memoirs-and-misinformation-vachon": {
+  "title": "Memoirs and Misinformation",
+  "author": "Jim Carrey and Dana Vachon",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "mike",
+    "tier": "C",
+    "score": 2.7
+   }
+  ]
+ },
+ "the-return-of-the-king-tolkien": {
+  "title": "The Return of the King",
+  "author": "J. R. R. Tolkien",
+  "series": "The Lord of the Rings",
+  "num": "3",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Top Bins",
+    "score": 5
+   }
+  ]
+ },
+ "the-egg-weir": {
+  "title": "The Egg",
+  "author": "Andy Weir",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Outstanding",
+    "score": 4.6
+   }
+  ]
+ },
+ "fourth-wing-yarros": {
+  "title": "Fourth Wing",
+  "author": "Rebecca Yarros",
+  "series": "The Empyrean",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Outstanding",
+    "score": 4.6
+   }
+  ]
+ },
+ "the-hero-of-ages-sanderson": {
+  "title": "The Hero of Ages",
+  "author": "Brandon Sanderson",
+  "series": "Mistborn",
+  "num": "3",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Outstanding",
+    "score": 4.6
+   }
+  ]
+ },
+ "stories-of-your-life-and-others-chiang": {
+  "title": "Stories of Your Life and Others",
+  "author": "Ted Chiang",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Outstanding",
+    "score": 4.6
+   }
+  ]
+ },
+ "mistborn-the-final-empire-sanderson": {
+  "title": "Mistborn: The Final Empire",
+  "author": "Brandon Sanderson",
+  "series": "Mistborn",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Outstanding",
+    "score": 4.6
+   }
+  ]
+ },
+ "the-alchemist-coelho": {
+  "title": "The Alchemist",
+  "author": "Paulo Coelho",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Outstanding",
+    "score": 4.6
+   }
+  ]
+ },
+ "the-lies-of-locke-lamora-lynch": {
+  "title": "The Lies of Locke Lamora",
+  "author": "Scott Lynch",
+  "series": "Gentleman Bastard",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Outstanding",
+    "score": 4.6
+   }
+  ]
+ },
+ "the-two-towers-tolkien": {
+  "title": "The Two Towers",
+  "author": "J. R. R. Tolkien",
+  "series": "The Lord of the Rings",
+  "num": "2",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "malice-gwynne": {
+  "title": "Malice",
+  "author": "John Gwynne",
+  "series": "The Faithful and the Fallen",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "the-metamorphosis-kafka": {
+  "title": "The Metamorphosis",
+  "author": "Franz Kafka",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "valor-gwynne": {
+  "title": "Valor",
+  "author": "John Gwynne",
+  "series": "The Faithful and the Fallen",
+  "num": "2",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "the-giver-lowry": {
+  "title": "The Giver",
+  "author": "Lois Lowry",
+  "series": "The Giver Quartet",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "the-fellowship-of-the-ring-tolkien": {
+  "title": "The Fellowship of the Ring",
+  "author": "J. R. R. Tolkien",
+  "series": "The Lord of the Rings",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "sunrise-on-the-reaping-collins": {
+  "title": "Sunrise on the Reaping",
+  "author": "Suzanne Collins",
+  "series": "The Hunger Games",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "messenger-lowry": {
+  "title": "Messenger",
+  "author": "Lois Lowry",
+  "series": "The Giver Quartet",
+  "num": "3",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "the-prisoner-of-cell-25-evans": {
+  "title": "The Prisoner of Cell 25",
+  "author": "Richard Paul Evans",
+  "series": "Michael Vey",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "the-final-spark-evans": {
+  "title": "The Final Spark",
+  "author": "Richard Paul Evans",
+  "series": "Michael Vey",
+  "num": "7",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ],
+  "unsure": true
+ },
+ "iron-flame-yarros": {
+  "title": "Iron Flame",
+  "author": "Rebecca Yarros",
+  "series": "The Empyrean",
+  "num": "2",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "threshing-day-yarros": {
+  "title": "Threshing Day",
+  "author": "Rebecca Yarros",
+  "series": "The Empyrean",
+  "num": "3.5",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "red-city-lu": {
+  "title": "Red City",
+  "author": "Marie Lu",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "network-effect-wells": {
+  "title": "Network Effect",
+  "author": "Martha Wells",
+  "series": "The Murderbot Diaries",
+  "num": "5",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "artificial-condition-wells": {
+  "title": "Artificial Condition",
+  "author": "Martha Wells",
+  "series": "The Murderbot Diaries",
+  "num": "2",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "the-secret-of-secrets-brown": {
+  "title": "The Secret of Secrets",
+  "author": "Dan Brown",
+  "series": "Robert Langdon",
+  "num": "6",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "a-psalm-for-the-wild-built-chambers": {
+  "title": "A Psalm for the Wild-Built",
+  "author": "Becky Chambers",
+  "series": "Monk & Robot",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Great",
+    "score": 4
+   }
+  ]
+ },
+ "onyx-storm-yarros": {
+  "title": "Onyx Storm",
+  "author": "Rebecca Yarros",
+  "series": "The Empyrean",
+  "num": "3",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "gathering-blue-lowry": {
+  "title": "Gathering Blue",
+  "author": "Lois Lowry",
+  "series": "The Giver Quartet",
+  "num": "2",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "chain-gang-all-stars-adjei-brenyah": {
+  "title": "Chain-Gang All-Stars",
+  "author": "Nana Kwame Adjei-Brenyah",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "machine-learning-howey": {
+  "title": "Machine Learning",
+  "author": "Hugh Howey",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "the-well-of-ascension-sanderson": {
+  "title": "The Well of Ascension",
+  "author": "Brandon Sanderson",
+  "series": "Mistborn",
+  "num": "2",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "a-short-stay-in-hell-peck": {
+  "title": "A Short Stay in Hell",
+  "author": "Steven L. Peck",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ],
+  "unsure": true
+ },
+ "royal-jelly-dahl": {
+  "title": "Royal Jelly",
+  "author": "Roald Dahl",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "i-who-have-never-known-men-harpman": {
+  "title": "I Who Have Never Known Men",
+  "author": "Jacqueline Harpman",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "platform-decay-wells": {
+  "title": "Platform Decay",
+  "author": "Martha Wells",
+  "series": "The Murderbot Diaries",
+  "num": "8",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "son-lowry": {
+  "title": "Son",
+  "author": "Lois Lowry",
+  "series": "The Giver Quartet",
+  "num": "4",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "circe-miller": {
+  "title": "Circe",
+  "author": "Madeline Miller",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "rise-of-the-elgen-evans": {
+  "title": "Rise of the Elgen",
+  "author": "Richard Paul Evans",
+  "series": "Michael Vey",
+  "num": "2",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "rogue-protocol-wells": {
+  "title": "Rogue Protocol",
+  "author": "Martha Wells",
+  "series": "The Murderbot Diaries",
+  "num": "3",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "the-restaurant-at-the-end-of-the-universe-adams": {
+  "title": "The Restaurant at the End of the Universe",
+  "author": "Douglas Adams",
+  "series": "The Hitchhiker's Guide to the Galaxy",
+  "num": "2",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "hunt-for-jade-dragon-evans": {
+  "title": "Hunt for Jade Dragon",
+  "author": "Richard Paul Evans",
+  "series": "Michael Vey",
+  "num": "4",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ],
+  "unsure": true
+ },
+ "a-prayer-for-the-crown-shy-chambers": {
+  "title": "A Prayer for the Crown-Shy",
+  "author": "Becky Chambers",
+  "series": "Monk & Robot",
+  "num": "2",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "elgen-guard-general-handbook-evans": {
+  "title": "Elgen Guard General Handbook",
+  "author": "Richard Paul Evans",
+  "series": "Michael Vey",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "so-long-and-thanks-for-all-the-fish-adams": {
+  "title": "So Long, and Thanks for All the Fish",
+  "author": "Douglas Adams",
+  "series": "The Hitchhiker's Guide to the Galaxy",
+  "num": "4",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "exit-strategy-wells": {
+  "title": "Exit Strategy",
+  "author": "Martha Wells",
+  "series": "The Murderbot Diaries",
+  "num": "4",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "fugitive-telemetry-wells": {
+  "title": "Fugitive Telemetry",
+  "author": "Martha Wells",
+  "series": "The Murderbot Diaries",
+  "num": "6",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "compulsory-wells": {
+  "title": "Compulsory",
+  "author": "Martha Wells",
+  "series": "The Murderbot Diaries",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Good",
+    "score": 3.4
+   }
+  ]
+ },
+ "the-reluctant-assassin-colfer": {
+  "title": "The Reluctant Assassin",
+  "author": "Eoin Colfer",
+  "series": "W.A.R.P.",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Forgettable",
+    "score": 2.6
+   }
+  ]
+ },
+ "the-house-in-the-cerulean-sea-klune": {
+  "title": "The House in the Cerulean Sea",
+  "author": "TJ Klune",
+  "series": "Cerulean Chronicles",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Forgettable",
+    "score": 2.6
+   }
+  ]
+ },
+ "verity-vox-and-the-curse-of-foxfire-martin": {
+  "title": "Verity Vox and the Curse of Foxfire",
+  "author": "Don Martin",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Forgettable",
+    "score": 2.6
+   }
+  ]
+ },
+ "storm-of-lightning-evans": {
+  "title": "Storm of Lightning",
+  "author": "Richard Paul Evans",
+  "series": "Michael Vey",
+  "num": "5",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Forgettable",
+    "score": 2.6
+   }
+  ]
+ },
+ "life-the-universe-and-everything-adams": {
+  "title": "Life, the Universe and Everything",
+  "author": "Douglas Adams",
+  "series": "The Hitchhiker's Guide to the Galaxy",
+  "num": "3",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Forgettable",
+    "score": 2.6
+   }
+  ]
+ },
+ "plugged-colfer": {
+  "title": "Plugged",
+  "author": "Eoin Colfer",
+  "series": "Daniel McEvoy",
+  "num": "1",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Forgettable",
+    "score": 2.6
+   }
+  ]
+ },
+ "rapport-wells": {
+  "title": "Rapport",
+  "author": "Martha Wells",
+  "series": "The Murderbot Diaries",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Forgettable",
+    "score": 2.6
+   }
+  ]
+ },
+ "and-another-thing-colfer": {
+  "title": "And Another Thing...",
+  "author": "Eoin Colfer",
+  "series": "The Hitchhiker's Guide to the Galaxy",
+  "num": "6",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Forgettable",
+    "score": 2.6
+   }
+  ]
+ },
+ "the-last-question-asimov": {
+  "title": "The Last Question",
+  "author": "Isaac Asimov",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Meh",
+    "score": 2
+   }
+  ]
+ },
+ "there-will-come-soft-rains-bradbury": {
+  "title": "There Will Come Soft Rains",
+  "author": "Ray Bradbury",
+  "series": "",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Meh",
+    "score": 2
+   }
+  ]
+ },
+ "system-collapse-wells": {
+  "title": "System Collapse",
+  "author": "Martha Wells",
+  "series": "The Murderbot Diaries",
+  "num": "7",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Meh",
+    "score": 2
+   }
+  ]
+ },
+ "mostly-harmless-adams": {
+  "title": "Mostly Harmless",
+  "author": "Douglas Adams",
+  "series": "The Hitchhiker's Guide to the Galaxy",
+  "num": "5",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Meh",
+    "score": 2
+   }
+  ]
+ },
+ "home-habitat-range-niche-territory-wells": {
+  "title": "Home: Habitat, Range, Niche, Territory",
+  "author": "Martha Wells",
+  "series": "The Murderbot Diaries",
+  "num": "",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Not for them",
+    "score": 1
+   }
+  ]
+ },
+ "harry-potter-and-the-half-blood-prince-rowling": {
+  "title": "Harry Potter and the Half-Blood Prince",
+  "author": "J. K. Rowling",
+  "series": "Harry Potter",
+  "num": "6",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Reread",
+    "score": 4.5
+   }
+  ]
+ },
+ "harry-potter-and-the-deathly-hallows-rowling": {
+  "title": "Harry Potter and the Deathly Hallows",
+  "author": "J. K. Rowling",
+  "series": "Harry Potter",
+  "num": "7",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Reread",
+    "score": 4.5
+   }
+  ]
+ },
+ "harry-potter-and-the-order-of-the-phoenix-rowling": {
+  "title": "Harry Potter and the Order of the Phoenix",
+  "author": "J. K. Rowling",
+  "series": "Harry Potter",
+  "num": "5",
+  "status": "idea",
+  "lists": [
+   {
+    "list": "Top Bins",
+    "tier": "Reread",
+    "score": 4.5
+   }
+  ]
+ }
+}
