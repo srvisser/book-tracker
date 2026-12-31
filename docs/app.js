@@ -27,6 +27,12 @@ const langs=()=>Object.entries(LANGS).map(([k,[n]])=>`<button type="button" clas
 const inLang=k=>S.lang==='all'||S.lang===k;
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 
+const pool=new Map();                      // cover address -> the picture already loaded
+new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)if(n.querySelectorAll)for(const i of n.matches('img')?[n]:n.querySelectorAll('.cv img')){
+  const h=pool.get(i.src);if(h===i||!i.isConnected)continue;
+  if(h&&h.complete&&h.naturalWidth){if(!h.isConnected||!h.offsetParent)i.replaceWith(h)}else pool.set(i.src,i);
+}}).observe(document.body,{childList:true,subtree:true});
+
 /* ---- saved state ---- */
 let S={v:1,store:'amazon.de',look:'shop',ebooks:false,audio:false,lang:'en',seeds:[],hidden:[],books:{}},undo=null,canSave=true;
 const str=(v,n=200)=>typeof v==='string'||typeof v==='number'?String(v).trim().slice(0,n):'';
@@ -74,9 +80,10 @@ function owned(b){                        // the saved book that a search result
 /* ---- drawing ---- */
 const INKS=[['#ffd23f','#22110e'],['#16324f','#ffe9c9'],['#f28c9c','#3b0d18'],['#0f6e6b','#fff3d6'],['#f5ede1','#a11f10'],['#5a2a6b','#ffd9ec'],['#ff8a3d','#2a1204'],['#2b2b33','#ffd23f'],['#9cc9e8','#10263b'],['#7d1a2b','#ffe3d3']];
 const hue=t=>{let h=0;for(const c of t)h=(h*31+c.codePointAt())>>>0;return INKS[h%INKS.length]};
+const coverUrl=(id,size='M')=>`https://covers.openlibrary.org/b/id/${id}-${size}.jpg?default=false`;
 function cover(b,size='M'){
   const[c,i]=hue(b.series||b.title);
-  return`<div class="cv" style="background:${c};color:${i}" aria-hidden="true"><b>${esc(b.title)}</b><i>${esc(b.author)}</i>${b.cover?`<img loading="lazy" alt="" src="https://covers.openlibrary.org/b/id/${b.cover}-${size}.jpg?default=false">`:''}</div>`;
+  return`<div class="cv" style="background:${c};color:${i}" aria-hidden="true"><b>${esc(b.title)}</b><i>${esc(b.author)}</i>${b.cover?`<img loading="lazy" alt="" src="${coverUrl(b.cover,size)}">`:''}</div>`;
 }
 const by=b=>(b.author?`<button class="l" data-a="by" data-kind="author" data-q="${esc(b.author)}">${esc(b.author)}</button>`:'')+
   (b.series?`<p><button class="l" data-a="by" data-kind="series" data-q="${esc(b.series)}">${esc(b.series)}</button>${b.num?' book '+esc(b.num):''}</p>`:'');
@@ -448,7 +455,7 @@ document.addEventListener('click',e=>{
   else if(a==='export')backup();
   else if(a==='import')$('file').click();
 });
-document.addEventListener('error',e=>{if(e.target.matches?.('.cv img'))e.target.remove()},true);
+document.addEventListener('error',e=>{const t=e.target;if(t.matches?.('.cv img')){pool.delete(t.src);globalThis.caches?.open('covers-1').then(c=>c.delete(t.src)).catch(()=>{});t.remove()}},true);
 $('filter').addEventListener('input',draw);
 $('sort').addEventListener('change',e=>{sorts[tab]=e.target.value;draw()});
 $('sf').addEventListener('submit',e=>{e.preventDefault();$('q').blur();search()});
@@ -500,4 +507,29 @@ fetch('suggestions.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   if(tab==='idea')draw();freshRates();
 }).catch(()=>{});
 navigator.storage?.persist?.();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>setTimeout(warm,4000)).catch(()=>{});
+
+/* ---- covers: a picture already on screen once is put back as it was, and the rest are fetched ahead ---- */
+async function warm(){
+  if(!navigator.serviceWorker.controller||navigator.connection?.saveData)return;
+  const c=await caches.open('covers-1'),have=new Set((await c.keys()).map(r=>r.url));
+  const order={reading:0,want:1,done:2,idea:3},all=[...Object.values(S.books).sort((a,b)=>order[a.status]-order[b.status]),...SUG];
+  const todo=[...new Set(all.filter(b=>b.cover).map(b=>coverUrl(b.cover)))].filter(u=>!have.has(u));
+  await Promise.all([1,2,3].map(async()=>{let bad=0;while(todo.length&&bad<5)try{await fetch(todo.shift(),{mode:'no-cors'})}catch{bad++}}));
+}
+
+/* ---- new versions: a Home Screen app can stay open for days, so look when it comes back into view ---- */
+const VER=document.querySelector('script[src^="app.js"]').getAttribute('src');
+$('ver').textContent='Version '+VER.split('=')[1];
+let checked=0;
+async function newer(){
+  if(document.visibilityState!=='visible'||Date.now()-checked<3e4)return;
+  checked=Date.now();
+  try{
+    const r=await fetch('./',{cache:'no-store'}),v=r.ok&&(await r.text()).match(/app\.js\?v=\d+/)?.[0];
+    if(!v||v===VER||sessionStorage.getItem('tried')===v)return;
+    if(document.querySelector('dialog[open]')||$('q').value||$('filter').value){checked=0;return}   // busy: next time
+    sessionStorage.setItem('tried',v);location.reload();
+  }catch{}
+}
+document.addEventListener('visibilitychange',newer);addEventListener('pageshow',newer);

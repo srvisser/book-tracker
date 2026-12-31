@@ -130,7 +130,7 @@ dialog label{display:grid;gap:4px;font-weight:600;font-size:15px}.two{display:gr
 <label class="sw">Show audiobooks<input type="checkbox" id="audio"></label>
 <label>Your Amazon store<select id="store"></select></label>
 <div><b>Backup</b><p class="note" style="margin:2px 0 8px">Your lists are saved on this device only. Save a copy now and then, or to move to another device.</p><div class="acts"><button type="button" data-a="export">Save a copy</button><button type="button" data-a="import">Load a copy</button><input id="file" type="file" accept=".json,application/json" hidden></div></div>
-<button class="go">Done</button></form></dialog>
+<button class="go">Done</button><p class="note" id="ver" style="margin:0;text-align:center"></p></form></dialog>
 <dialog id="det" aria-labelledby="dt-h"><div id="dt"></div></dialog>
 <dialog id="dlg" aria-labelledby="dh"><form method="dialog" id="df"><h2 id="dh"></h2><p id="dl" class="note" style="margin:0"></p>
 <label>Title<input id="d-title" required maxlength="200"></label><label>Author<input id="d-author" maxlength="200"></label>
@@ -139,4 +139,4 @@ dialog label{display:grid;gap:4px;font-weight:600;font-size:15px}.two{display:gr
 <label>Finished on<input id="d-done" type="date"></label><label>Notes<textarea id="d-notes" rows="3" maxlength="4000"></textarea></label>
 <div class="acts"><button class="go" value="save">Save</button><button type="button" data-a="close">Cancel</button><button type="button" data-a="del" id="d-del">Remove</button></div></form></dialog>
 <div id="toast" role="status" hidden><span></span><button data-a="undo">Undo</button></div>
-<script src="app.js?v=7"></script></body></html>
+<script src="app.js?v=8"></script></body></html>
