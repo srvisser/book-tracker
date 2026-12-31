@@ -11,6 +11,7 @@ On an iPhone, open the site in Safari, tap Share and choose Add to Home Screen. 
 - `docs/suggestions.json` holds the hand-picked suggestions. Edit `tools/suggestions.txt`, then run `python3 tools/suggestions.py`.
 - `tools/covers.py` looks up covers and work ids on Open Library.
 - After changing `docs/app.js`, raise its `?v=` number in `index.html` and `sw.js`, and the cache name in `sw.js`.
+- The four designs are blocks of CSS in `docs/index.html` (`data-look`), listed in `LOOKS` in `docs/app.js`.
 - `tools/icon.py` draws the icons (needs Pillow).
 
 ## Keeping saved lists

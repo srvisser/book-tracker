@@ -7,17 +7,25 @@ const LISTS={reading:'Reading now',want:'Want to read',done:'Finished',idea:'Ide
 const STORES=['amazon.de','amazon.nl','amazon.com','amazon.co.uk','amazon.com.be','amazon.fr','amazon.es','amazon.it','amazon.ie','amazon.pl','amazon.se','amazon.ca','amazon.com.au'];
 const find=b=>encodeURIComponent((b.title+' '+b.author.split(' and ')[0]).trim());
 const SHOPS=[                             // ids are saved with the prices: never rename them
-  {id:'eurobuch',name:'Eurobuch',note:'Compares many shops, new and used',url:b=>'https://www.eurobuch.de/search_results.php?title='+encodeURIComponent(b.title)+'&author='+encodeURIComponent(last(b.author))},
-  {id:'amazon',name:'Amazon',note:'New and used',url:b=>`https://www.${S.store}/s?k=${find(b)}`},
+  {id:'eurobuch',name:'Eurobuch',note:'Compares many shops, new and used',url:b=>'https://www.eurobuch.de/search_results.php?title='+encodeURIComponent(b.title)+'&author='+encodeURIComponent(last(b.author))+(S.ebooks?'':'&doEbooks=0')},
+  {id:'amazon',name:'Amazon',note:'New and used',url:b=>`https://www.${S.store}/s?k=${find(b)}${S.ebooks?'':'&i=stripbooks'}`},
   {id:'thalia',name:'Thalia',note:'New',url:b=>'https://www.thalia.de/suche?sq='+find(b)},
   {id:'hugendubel',name:'Hugendubel',note:'New',url:b=>'https://www.hugendubel.de/de/search?q='+find(b)},
   {id:'genialokal',name:'genialokal',note:'New, through local bookshops',url:b=>'https://www.genialokal.de/Suche/?q='+find(b)},
   {id:'medimops',name:'medimops',note:'Used',url:b=>'https://www.medimops.de/produkte-C0/?fcIsSearch=1&searchparam='+find(b)},
   {id:'booklooker',name:'booklooker',note:'Used, private sellers and shops',url:b=>'https://www.booklooker.de/B%C3%BCcher/Angebote/autor='+encodeURIComponent(last(b.author))+'&titel='+encodeURIComponent(b.title)}];
+const LOOKS={                             // name, status bar colour, then header, tabs and page colours for the preview
+  shop:['Bookshop','#d12f1c','#d12f1c','#ffd23f','#fff'],covers:['Cover wall','#472a5c','#472a5c','#ff8fab','#1d1326'],
+  paper:['Paper','#111111','#fff','#111','#f3f3f3'],arcade:['Arcade','#111111','#ffe600','#ff2e88','#0c0b12']};
+function dress(){
+  document.documentElement.dataset.look=S.look;document.querySelector('meta[name=theme-color]').content=LOOKS[S.look][1];
+  $('looks').innerHTML=Object.entries(LOOKS).map(([k,[n,,h,t,p]])=>`<button type="button" data-a="look" data-l="${k}" aria-pressed="${k===S.look}"><i><span style="background:${h}"></span><span style="background:${t}"></span><span style="background:${p}"></span></i>${n}</button>`).join('');
+  $('store').value=S.store;$('ebooks').checked=S.ebooks;
+}
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 
 /* ---- saved state ---- */
-let S={v:1,store:'amazon.de',seeds:[],hidden:[],books:{}},undo=null,canSave=true;
+let S={v:1,store:'amazon.de',look:'shop',ebooks:false,seeds:[],hidden:[],books:{}},undo=null,canSave=true;
 const str=(v,n=200)=>typeof v==='string'||typeof v==='number'?String(v).trim().slice(0,n):'';
 function cleanBook(b){
   if(!b||typeof b!=='object'||!str(b.title))return null;
@@ -37,7 +45,7 @@ function clean(d){
   if(!d||typeof d!=='object'||!d.books||typeof d.books!=='object')return null;
   const books={};
   for(const[k,b]of Object.entries(d.books)){const c=cleanBook(b);if(c&&k!=='__proto__')books[k]=c}
-  return{v:1,store:STORES.includes(d.store)?d.store:'amazon.de',seeds:Array.isArray(d.seeds)?d.seeds.map(String):[],hidden:Array.isArray(d.hidden)?d.hidden.map(String).slice(0,2000):[],books};
+  return{v:1,store:STORES.includes(d.store)?d.store:'amazon.de',look:Object.hasOwn(LOOKS,d.look)?d.look:'shop',ebooks:d.ebooks===true,seeds:Array.isArray(d.seeds)?d.seeds.map(String):[],hidden:Array.isArray(d.hidden)?d.hidden.map(String).slice(0,2000):[],books};
 }
 let damaged=false;
 function load(){
@@ -254,11 +262,12 @@ function drawDetail(){
   const b=viewed();if(!b){$('det').close();return}
   const id=view.id,s=b.status,o=online(b),L=looked.get(keyOf(b))||{};
   const acts=!id?btn('want','Want to read','go')+btn('reading','Reading')+btn('done','Finished'):
-    s==='reading'?btn('done','Finished','go')+btn('want','Back to To read'):s==='done'?btn('reading','Read again'):btn('want','Want to read',s==='idea'?'go':'')+btn('reading','Start reading',s==='want'?'go':'')+btn('done','Finished it');
+    s==='reading'?btn('done','Finished','go')+btn('want','Back to To read'):s==='done'?btn('reading','Read again'):btn('want','Want to read',s==='idea'?'go':'')+btn('reading','Start reading',s==='want'?'go':'')+btn('done','Finished it')+(s==='idea'?'<button data-a="drop">Not for me</button>':'');
+  const no=!id&&view.sug?'<button data-a="hide">Not for me</button>':'';
   const best=Math.min(...Object.values(b.prices).map(x=>x.p));
   $('dt').innerHTML=`<div class="top"><div class="bk"><button data-a="shut">Close</button>${id?'<button data-a="edit">Edit</button>':''}</div>
   <div class="hd">${cover(b,'L')}<div><h2 id="dt-h">${esc(b.title)}</h2>${by(b)}${id?`<p>${LISTS[s]}${s==='done'&&b.done?', '+nice(b.done):''}</p>`:''}</div></div></div>
-  <div class="in"><div class="acts">${s==='want'&&id?acts.replace(/<button class="" data-a="move" data-to="want">.*?<\/button>/,''):acts}</div>
+  <div class="in"><div class="acts">${s==='want'&&id?acts.replace(/<button class="" data-a="move" data-to="want">.*?<\/button>/,''):acts}${no}</div>
   ${b.rating||b.notes?`<h3>Your notes</h3>${stars(b.rating)}<p style="white-space:pre-wrap;margin:4px 0">${esc(b.notes)}</p>`:''}
   <h3>Ratings</h3>
   ${o?.c?`<div class="o"><div><a target="_blank" rel="noopener" href="https://openlibrary.org/works/${b.ol}">Open Library</a><p>${o.c.toLocaleString('en-GB')} votes</p></div><strong>${o.a.toFixed(1)} / 5</strong></div>`:''}
@@ -267,12 +276,12 @@ function drawDetail(){
   <div class="o"><div><a target="_blank" rel="noopener" href="https://www.goodreads.com/search?q=${find(b)}">Goodreads</a><p>Opens the ratings and reviews there</p></div></div>
   ${b.lists.length?'<p class="note">Tiers without a printed score are turned into one: the top tier is 5.</p>':''}
   <h3>Borrow in Berlin</h3>
-  ${L.lib?L.lib.map(x=>`<div class="o"><div><a target="_blank" rel="noopener" href="https://voebb.overdrive.com/media/${x.id}">${esc(x.kind)}, ${esc(x.lang)}</a><p>${esc(x.copies)}</p></div><strong>${x.now?'Available':x.wait?'~'+x.wait+' days':'On loan'}</strong></div>`).join('')||'<p class="note">Not in the library’s Libby e-book collection.</p>':`<p class="note">${L.libFail?'The library’s e-book service didn’t answer.':'Checking the library’s e-books…'}</p>`}
   <div class="o"><div><a target="_blank" rel="noopener" data-a="voebb" href="https://www.voebb.de/aDISWeb/app?service=direct/0/Home/$DirectLink&amp;sp=SPROD00">Printed book, VÖBB catalogue</a><p>Copies the title, so you can paste it into the search there</p></div></div>
+  ${L.lib?L.lib.filter(x=>S.ebooks||x.audio).slice(0,6).map(x=>`<div class="o"><div><a target="_blank" rel="noopener" href="https://voebb.overdrive.com/media/${x.id}">${esc(x.kind)}, ${esc(x.lang)}</a><p>${esc(x.copies)}</p></div><strong>${x.now?'Available':x.wait?'~'+x.wait+' days':'On loan'}</strong></div>`).join('')||'<p class="note">'+(S.ebooks?'No e-book or audiobook':'No audiobook')+' in the library’s Libby app.</p>':`<p class="note">${L.libFail?'The library’s Libby service didn’t answer.':'Checking for audiobooks'+(S.ebooks?' and e-books':'')+'…'}</p>`}
   <h3>Buy</h3>
-  ${(L.apple||[]).slice(0,3).map(x=>`<div class="o"><div><a target="_blank" rel="noopener" href="${esc(x.url)}">Apple Books e-book</a><p>${esc(x.title)}, price just now</p></div><strong>${esc(x.price)}</strong></div>`).join('')}
+  ${(S.ebooks?L.apple||[]:[]).slice(0,3).map(x=>`<div class="o"><div><a target="_blank" rel="noopener" href="${esc(x.url)}">Apple Books e-book</a><p>${esc(x.title)}, price just now</p></div><strong>${esc(x.price)}</strong></div>`).join('')}
   ${SHOPS.map(x=>{const p=b.prices[x.id];return`<div class="o"><div><a target="_blank" rel="noopener" href="${esc(x.url(b))}">${x.name}</a>${p&&p.p===best&&Object.keys(b.prices).length>1?'<span class="low">Cheapest noted</span>':''}<p>${x.note}${p?'. You noted this on '+nice(day(p.at)):''}</p></div>${id?`<input id="p-${x.id}" data-shop="${x.id}" inputmode="decimal" maxlength="9" placeholder="€" aria-label="Price at ${x.name} in euros" value="${p?p.p.toFixed(2).replace('.',','):''}">`:''}</div>`}).join('')}
-  <p class="note">${id?'These shops don’t share live prices with other apps. Type in the prices you see, with postage, and the cheapest gets marked.':'Add the book to a list to note the prices you see.'} New books in German cost the same in every shop, so comparing helps most for English and used copies.</p></div>`;
+  <p class="note">${S.ebooks?'':'E-books are hidden. '}${id?'These shops don’t share live prices with other apps. Type in the prices you see, with postage, and the cheapest gets marked.':'Add the book to a list to note the prices you see.'} New books in German cost the same in every shop, so comparing helps most for English and used copies.</p></div>`;
 }
 const day=t=>{const d=new Date(t);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const keyOf=b=>norm(b.title)+'|'+norm(b.author);
@@ -282,10 +291,10 @@ function lookUp(b){
   if(had&&Date.now()-had.t<6e5&&!had.libFail)return;
   looked.set(keyOf(b),{t:Date.now()});drawDetail();
   getJSON('https://thunder.api.overdrive.com/v2/libraries/voebb/media?perPage=24&query='+find(b)).then(d=>{
-    const lib=(d.items||[]).filter(i=>/^\d+$/.test(i.id)&&same(b,i.title,i.firstCreatorName)).map(i=>({id:i.id,kind:str(i.type?.name,30)||'E-book',lang:str(i.languages?.[0]?.name,30).split(';')[0]||'unknown language',code:i.languages?.[0]?.id,
+    const lib=(d.items||[]).filter(i=>/^\d+$/.test(i.id)&&same(b,i.title,i.firstCreatorName)).map(i=>({id:i.id,audio:i.type?.id==='audiobook',kind:i.type?.id==='audiobook'?'Audiobook':str(i.type?.name,30)||'E-book',lang:str(i.languages?.[0]?.name,30).split(';')[0]||'unknown language',code:i.languages?.[0]?.id,
       now:!!i.isAvailable,wait:Math.max(0,Math.round(+i.estimatedWaitDays)||0),copies:`${+i.ownedCopies||0} ${+i.ownedCopies===1?'copy':'copies'}, ${+i.holdsCount||0} waiting`}));
     const rank={en:0,de:1,nl:2};lib.sort((x,y)=>(rank[x.code]??9)-(rank[y.code]??9)||y.now-x.now||x.wait-y.wait);
-    patch(b,{lib:lib.slice(0,6)});
+    patch(b,{lib});
   }).catch(()=>patch(b,{libFail:true}));
   getJSON('https://itunes.apple.com/search?media=ebook&country=de&limit=15&term='+find(b)).then(d=>{
     patch(b,{apple:(d.results||[]).filter(i=>same(b,i.trackName,i.artistName)&&/^https:\/\/books\.apple\.com\//.test(i.trackViewUrl)&&Number.isFinite(i.price)).sort((x,y)=>x.price-y.price)
@@ -353,11 +362,11 @@ document.addEventListener('click',e=>{
   if(a==='shut')$('det').close();
   else if(a==='edit')openBook(view.id);
   else if(a==='peek'){const o=owned(results[i]);show(o?{id:o}:{b:results[i]})}
-  else if(a==='peeks')show({b:shown[+el.closest('[data-s]').dataset.s].b});
+  else if(a==='peeks')show({sug:true,b:shown[+el.closest('[data-s]').dataset.s].b});
   else if(a==='src'){src=el.dataset.s;$('filter').value='';draw()}
   else if(a==='cat'){cat=el.dataset.c;const x=$('cats').scrollLeft;draw();$('cats').scrollLeft=x}
   else if(a==='live')findLive();
-  else if(a==='hide'){const k=tag(shown[+el.closest('[data-s]').dataset.s].b);S.hidden.push(k);save();draw();toast('It won’t be suggested again',()=>{S.hidden=S.hidden.filter(x=>x!==k);save();draw()})}
+  else if(a==='hide'){const k=tag(view?view.b:shown[+el.closest('[data-s]').dataset.s].b);if(view)$('det').close();S.hidden.push(k);save();draw();toast('It won’t be suggested again',()=>{S.hidden=S.hidden.filter(x=>x!==k);save();draw()})}
   else if(a==='voebb')navigator.clipboard?.writeText(viewed().title).catch(()=>{});
   else if(a==='tab')go(el.dataset.t);
   else if(a==='move'){if(el.closest('#det')){const b=viewed();move(view.id||idFor(b),view.id?b:cleanBook(b),el.dataset.to)}
@@ -367,7 +376,9 @@ document.addEventListener('click',e=>{
   else if(a==='new')openBook(null);
   else if(a==='close')$('dlg').close();
   else if(a==='del'){$('dlg').close();$('det').close();change(editing,null,'Removed')}
-  else if(a==='drop')change(id,null,'Removed from Ideas');
+  else if(a==='drop'){const k=id||view.id;$('det').close();change(k,null,'Removed from Ideas')}
+  else if(a==='set'){dress();$('set').showModal()}
+  else if(a==='look'){S.look=el.dataset.l;save();dress();document.querySelector(`[data-l=${S.look}]`).focus()}
   else if(a==='undo'){$('toast').hidden=true;undo?.()}
   else if(a==='more')search(found.page+1);
   else if(a==='by'){$('det').close();$('q').value=el.dataset.q;document.forms.sf.kind.value=el.dataset.kind;go('find');search()}
@@ -380,6 +391,7 @@ $('sort').addEventListener('change',e=>{sorts[tab]=e.target.value;draw()});
 $('sf').addEventListener('submit',e=>{e.preventDefault();$('q').blur();search()});
 $('sf').addEventListener('input',()=>{ctl?.abort();ctl=null;found=null;results=[];drawFind()});
 $('store').innerHTML=STORES.map(s=>`<option>${s}</option>`).join('');
+$('ebooks').addEventListener('change',e=>{S.ebooks=e.target.checked;save()});
 $('store').addEventListener('change',e=>{S.store=e.target.value;save();draw()});
 async function backup(){
   const f=new File([JSON.stringify(S,null,1)],`my-books-${today()}.json`,{type:'application/json'});
@@ -390,15 +402,15 @@ $('file').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   let c=null;try{c=clean(JSON.parse(await f.text()))}catch{}
   if(!c)return toast('That file isn’t a copy of your books.');
-  const old=S;S=c;save();$('store').value=S.store;draw();
-  if(canSave)toast(`Loaded ${Object.keys(c.books).length} books`,()=>{S=old;save();$('store').value=S.store;draw()});
+  const old=S;S=c;save();dress();draw();
+  if(canSave)toast(`Loaded ${Object.keys(c.books).length} books`,()=>{S=old;save();dress();draw()});
 });
-addEventListener('storage',e=>{if(e.key===KEY){load();draw()}});
+addEventListener('storage',e=>{if(e.key===KEY){load();dress();draw()}});
 const route=()=>{tab=TABS.find(t=>'#'+HASH[t]===location.hash)||'want';draw()};
 addEventListener('hashchange',route);
 
 /* ---- start ---- */
-load();$('store').value=S.store;
+load();dress();
 if(!location.hash&&!ids('want').length)history.replaceState(null,'','#ideas');
 route();
 if(damaged)toast('Your saved lists could not be read. Load your last backup.');
